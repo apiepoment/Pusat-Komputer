@@ -3,6 +3,7 @@ import type {
   Product,
   StoreState,
 } from '../types';
+import { LENOVO_PRODUCTS } from './lenovoProducts';
 
 export const HERO_IMAGE = '/src/assets/images/hero_asus_flagship_1797832921521.jpg';
 export const IMG_ZENBOOK = '/src/assets/images/product_zenbook_oled_1797832921619.jpg';
@@ -15,30 +16,37 @@ export const CATEGORIES: CategoryMeta[] = [
   {
     id: 'all',
     label: 'Semua Produk',
-    shortDesc: 'Seluruh katalog resmi ASUS dan perangkat pendukung di Pusat Komputer.',
+    shortDesc: 'Seluruh katalog ASUS & Lenovo serta perangkat pendukung di Pusat Komputer.',
     filterKeys: ['Prosesor', 'RAM'],
     compareKeys: ['Prosesor', 'GPU', 'RAM', 'Storage', 'Layar', 'Panel', 'Refresh Rate', 'WiFi'],
   },
   {
     id: 'laptop',
     label: 'Laptop',
-    shortDesc: 'Zenbook, Vivobook, ProArt, ROG Zephyrus, TUF Gaming, dan ExpertBook.',
+    shortDesc: 'ASUS Zenbook, Vivobook, ROG, TUF, ExpertBook serta Lenovo Yoga, IdeaPad, Legion, dan LOQ.',
     filterKeys: ['Prosesor', 'RAM', 'GPU', 'Ukuran Layar'],
     compareKeys: ['Prosesor', 'GPU', 'RAM', 'Storage', 'Layar', 'Baterai', 'Bobot', 'OS'],
   },
   {
     id: 'desktop',
     label: 'Desktop & PC',
-    shortDesc: 'Desktop bisnis ExpertCenter, Mini PC, dan workstation untuk kantor maupun studio.',
+    shortDesc: 'ASUS ExpertCenter, Mini PC, serta Lenovo IdeaCentre AIO/Tower dan LOQ Tower.',
     filterKeys: ['Prosesor', 'RAM', 'Form Factor'],
     compareKeys: ['Prosesor', 'GPU', 'RAM', 'Storage', 'Form Factor', 'Konektivitas', 'OS'],
   },
   {
     id: 'monitor',
     label: 'Monitor',
-    shortDesc: 'Monitor gaming ROG OLED ber-refresh rate tinggi dan layar presisi ProArt.',
+    shortDesc: 'Monitor gaming ROG OLED, ProArt, Lenovo Legion OLED, LOQ, dan seri L kerja.',
     filterKeys: ['Panel', 'Resolusi', 'Refresh Rate'],
     compareKeys: ['Ukuran Layar', 'Panel', 'Resolusi', 'Refresh Rate', 'Response Time', 'Color Gamut', 'Port'],
+  },
+  {
+    id: 'tablet',
+    label: 'Tablet',
+    shortDesc: 'Lenovo Yoga Tab, Idea Tab Pro, Idea Tab Plus, dan Tab One untuk kerja & hiburan.',
+    filterKeys: ['Prosesor', 'RAM', 'OS'],
+    compareKeys: ['Prosesor', 'RAM', 'Storage', 'Layar', 'Ukuran Layar', 'Baterai', 'OS'],
   },
   {
     id: 'components',
@@ -57,7 +65,7 @@ export const CATEGORIES: CategoryMeta[] = [
   {
     id: 'accessories',
     label: 'Aksesoris',
-    shortDesc: 'Mouse nirkabel, keyboard set, dan perlengkapan kerja ergonomis.',
+    shortDesc: 'Mouse, keyboard gaming, tas Legion, headset/TWS, USB-C dock, dan adaptor resmi.',
     filterKeys: ['Konektivitas', 'Tipe'],
     compareKeys: ['Tipe', 'Konektivitas', 'Sensor / Switch', 'Daya', 'Bobot', 'Kompatibilitas'],
   },
@@ -68,32 +76,31 @@ export const MEGA_MENU_GROUPS = [
     title: 'Laptop',
     category: 'laptop' as const,
     groups: [
-      { label: 'Consumer & Ultrabook', items: ['Zenbook', 'Vivobook'] },
-      { label: 'Gaming', items: ['ROG', 'TUF Gaming'] },
-      { label: 'Bisnis & Kreator', items: ['ExpertBook', 'ProArt'] },
+      { label: 'ASUS', items: ['Zenbook', 'Vivobook', 'ROG', 'TUF Gaming', 'ExpertBook', 'ProArt'] },
+      { label: 'Lenovo', items: ['Yoga', 'IdeaPad', 'Legion', 'LOQ'] },
     ],
   },
   {
-    title: 'Desktop & Komponen',
+    title: 'Desktop & Tablet',
     category: 'desktop' as const,
     groups: [
-      { label: 'Komputasi Bisnis', items: ['ExpertCenter', 'Mini PC'] },
-      { label: 'Komponen PC', items: ['Graphics Card', 'Motherboard'] },
+      { label: 'Desktop & AIO', items: ['ExpertCenter', 'IdeaCentre', 'LOQ'] },
+      { label: 'Tablet Lenovo', items: ['Yoga Tab', 'Idea Tab', 'Lenovo Tab'] },
     ],
   },
   {
     title: 'Monitor & Display',
     category: 'monitor' as const,
     groups: [
-      { label: 'Display', items: ['ROG Monitor', 'ProArt Display'] },
+      { label: 'Display', items: ['ROG Monitor', 'ProArt Display', 'Lenovo Monitor', 'Legion'] },
     ],
   },
   {
     title: 'Networking & Aksesoris',
     category: 'networking' as const,
     groups: [
-      { label: 'Jaringan', items: ['ExpertWiFi', 'ROG Rapture'] },
-      { label: 'Periferal', items: ['Mouse & Keyboard'] },
+      { label: 'Jaringan & Komponen', items: ['ExpertWiFi', 'Graphics Card'] },
+      { label: 'Periferal', items: ['Mouse & Keyboard', 'Lenovo Accessories'] },
     ],
   },
 ];
@@ -832,6 +839,7 @@ export const SEED_PRODUCTS: Product[] = [
     faqs: [],
     updatedAt: '2026-12-15',
   },
+  ...LENOVO_PRODUCTS,
 ];
 
 export const INITIAL_STORE_STATE: StoreState = {
@@ -968,10 +976,10 @@ export const INITIAL_STORE_STATE: StoreState = {
     {
       id: 'blk-hero',
       type: 'hero',
-      accentLabel: 'Koleksi Teknologi ASUS 2026',
+      accentLabel: 'Koleksi Resmi ASUS & Lenovo 2026',
       title: 'Tingkatkan pengalaman digital dan produktivitas Anda.',
       subtitle:
-        'Temukan lini lengkap Zenbook, Vivobook, ROG Zephyrus, TUF Gaming, monitor ProArt, serta solusi pengadaan B2B resmi di satu toko.',
+        'Temukan lini lengkap ASUS Zenbook, ROG, ProArt serta Lenovo Yoga, IdeaPad, Legion, LOQ, Tablet, dan solusi pengadaan B2B di satu toko.',
       ctaLabel: 'Belanja Sekarang',
       visible: true,
     },
@@ -979,7 +987,7 @@ export const INITIAL_STORE_STATE: StoreState = {
       id: 'blk-categories',
       type: 'categories',
       title: 'Jelajahi berdasarkan kategori',
-      subtitle: 'Arsitektur katalog ASUS-first yang terstruktur dengan filter spesifikasi teknis dinamis.',
+      subtitle: 'Katalog multi-merek ASUS & Lenovo terstruktur dengan filter spesifikasi teknis dinamis.',
       visible: true,
     },
     {

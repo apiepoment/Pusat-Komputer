@@ -38,8 +38,20 @@ export function CatalogView({
 
   const categoryPool =
     filters.category === 'all' ? products : products.filter((p) => p.category === filters.category);
-  const familyOptions = Array.from(new Set(categoryPool.map((p) => p.family))).sort();
+  const brandOptions = Array.from(new Set(categoryPool.map((p) => p.brand))).sort();
+  const brandFilteredPool =
+    filters.brands.length > 0
+      ? categoryPool.filter((p) => filters.brands.includes(p.brand))
+      : categoryPool;
+  const familyOptions = Array.from(new Set(brandFilteredPool.map((p) => p.family))).sort();
   const dynamicSpecs = extractSpecOptions(products, filters.category, currentCat.filterKeys);
+
+  const toggleBrand = (brand: string) => {
+    const next = filters.brands.includes(brand)
+      ? filters.brands.filter((b) => b !== brand)
+      : [...filters.brands, brand];
+    onChangeFilters({ ...filters, brands: next, families: [] });
+  };
 
   const toggleFamily = (family: string) => {
     const next = filters.families.includes(family)
@@ -61,24 +73,50 @@ export function CatalogView({
     onChangeFilters({
       category: 'all',
       search: '',
+      brands: [],
       families: [],
       availability: 'all',
-      maxPriceIdr: 80000000,
+      maxPriceIdr: 150000000,
       specFilters: {},
       sortBy: 'popular',
     });
   };
 
   const hasActiveFilters =
+    filters.brands.length > 0 ||
     filters.families.length > 0 ||
     filters.availability !== 'all' ||
-    filters.maxPriceIdr < 80000000 ||
+    filters.maxPriceIdr < 150000000 ||
     filters.search.trim().length > 0 ||
     Object.values(filters.specFilters).some((arr) => arr.length > 0);
 
   const filterPanelContent = (
     <div className="space-y-6">
-      <div>
+      {brandOptions.length > 0 && (
+        <div>
+          <h3 className="mb-2.5 text-xs font-semibold text-[#111111]">Merek (Brand)</h3>
+          <div className="space-y-1.5 text-sm text-[#444444]">
+            {brandOptions.map((brand) => (
+              <label key={brand} className="flex cursor-pointer items-center justify-between gap-2.5 py-0.5">
+                <span className="flex items-center gap-2.5">
+                  <input
+                    type="checkbox"
+                    checked={filters.brands.includes(brand)}
+                    onChange={() => toggleBrand(brand)}
+                    className="accent-[#FF6B00]"
+                  />
+                  <span>{brand}</span>
+                </span>
+                <span className="text-xs text-[#777777] tabular-nums">
+                  {categoryPool.filter((p) => p.brand === brand).length}
+                </span>
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="border-t border-[#EFEFEF] pt-5">
         <h3 className="mb-2.5 text-xs font-semibold text-[#111111]">Ketersediaan</h3>
         <div className="space-y-1.5 text-sm text-[#444444]">
           {(['all', 'Ready Stock', 'Pre-Order'] as const).map((opt) => (
@@ -108,16 +146,16 @@ export function CatalogView({
         <input
           id="price-range"
           type="range"
-          min={500000}
-          max={80000000}
+          min={200000}
+          max={150000000}
           step={500000}
           value={filters.maxPriceIdr}
           onChange={(e) => onChangeFilters({ ...filters, maxPriceIdr: Number(e.target.value) })}
           className="w-full accent-[#FF6B00]"
         />
         <div className="mt-1 flex justify-between text-[11px] text-[#777777] tabular-nums">
-          <span>Rp500 rb</span>
-          <span>Rp80 jt</span>
+          <span>Rp200 rb</span>
+          <span>Rp150 jt</span>
         </div>
       </div>
 
@@ -207,6 +245,7 @@ export function CatalogView({
                 onChangeFilters({
                   ...filters,
                   category: cat.id as CategoryId,
+                  brands: [],
                   families: [],
                   specFilters: {},
                 })

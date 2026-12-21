@@ -175,7 +175,21 @@ export function Header({
                                 type="button"
                                 onClick={() => {
                                   setMegaOpen(false);
-                                  onSelectCategory(col.category, ['Zenbook', 'Vivobook', 'ROG', 'TUF Gaming', 'ExpertBook', 'ProArt', 'ExpertCenter', 'ExpertWiFi'].includes(item) ? item : undefined);
+                                  const tabletFamilies = ['Yoga Tab', 'Idea Tab', 'Lenovo Tab'];
+                                  if (tabletFamilies.includes(item)) {
+                                    onSelectCategory('tablet', item);
+                                    return;
+                                  }
+                                  if (item === 'Lenovo Accessories') {
+                                    onSelectCategory('accessories', item);
+                                    return;
+                                  }
+                                  const knownFamilies = [
+                                    'Zenbook', 'Vivobook', 'ROG', 'TUF Gaming', 'ExpertBook', 'ProArt',
+                                    'Yoga', 'IdeaPad', 'Legion', 'LOQ',
+                                    'ExpertCenter', 'IdeaCentre', 'Lenovo Monitor', 'ExpertWiFi',
+                                  ];
+                                  onSelectCategory(col.category, knownFamilies.includes(item) ? item : undefined);
                                 }}
                                 className="text-sm text-[#333333] transition-colors hover:text-[#FF6B00]"
                               >
@@ -192,7 +206,7 @@ export function Header({
             </div>
             <div className="border-t border-[#E5E5E5] bg-[#F5F5F5] px-8 py-3">
               <div className="mx-auto flex max-w-[1280px] items-center justify-between text-xs text-[#555555]">
-                <span>Katalog referensi ASUS Indonesia — tersedia perbandingan spesifikasi dan harga B2B.</span>
+                <span>Katalog referensi ASUS &amp; Lenovo — tersedia perbandingan spesifikasi dan harga B2B.</span>
                 <div className="flex items-center gap-5">
                   <button
                     type="button"
@@ -230,7 +244,14 @@ export function Header({
                 onClick={() => handleNavClick('catalog', 'laptop')}
                 className="flex min-h-[44px] items-center justify-between text-left text-sm font-medium text-[#111111]"
               >
-                Laptop ASUS
+                Laptop ASUS &amp; Lenovo
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavClick('catalog', 'tablet')}
+                className="flex min-h-[44px] items-center justify-between text-left text-sm font-medium text-[#111111]"
+              >
+                Tablet Lenovo
               </button>
               <button
                 type="button"

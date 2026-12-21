@@ -3,6 +3,7 @@ export type CategoryId =
   | 'laptop'
   | 'desktop'
   | 'monitor'
+  | 'tablet'
   | 'components'
   | 'networking'
   | 'accessories';
@@ -280,6 +281,7 @@ export interface ShippingQuote {
 export interface CatalogFilters {
   category: CategoryId;
   search: string;
+  brands: string[];
   families: string[];
   availability: 'all' | 'Ready Stock' | 'Pre-Order';
   maxPriceIdr: number;

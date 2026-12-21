@@ -63,29 +63,57 @@ test('calculateShippingQuotes scales cost by city zone and weight', () => {
   assert.equal(jkt.length, 4);
 });
 
-test('filterAndSortProducts narrows by category, family, search, and sorts by price', () => {
+test('filterAndSortProducts narrows by category, brand, family, search, and sorts by price', () => {
   const rogLaptops = filterAndSortProducts(SEED_PRODUCTS, {
     category: 'laptop',
     search: '',
+    brands: ['ASUS'],
     families: ['ROG'],
     availability: 'all',
-    maxPriceIdr: 100000000,
+    maxPriceIdr: 150000000,
     specFilters: {},
     sortBy: 'price_asc',
   });
   assert.equal(rogLaptops.length, 1);
   assert.equal(rogLaptops[0].id, 'rog-zephyrus-g16');
 
-  const sortedLaptops = filterAndSortProducts(SEED_PRODUCTS, {
-    category: 'laptop',
+  const lenovoTablets = filterAndSortProducts(SEED_PRODUCTS, {
+    category: 'tablet',
     search: '',
+    brands: ['Lenovo'],
     families: [],
     availability: 'all',
-    maxPriceIdr: 100000000,
+    maxPriceIdr: 150000000,
     specFilters: {},
     sortBy: 'price_asc',
   });
-  assert.equal(sortedLaptops[0].id, 'vivobook-go-14-e1404g');
+  assert.equal(lenovoTablets.length, 7);
+  assert.equal(lenovoTablets[0].id, 'lenovo-tab-one-87');
+
+  const lenovoIdeaPad = filterAndSortProducts(SEED_PRODUCTS, {
+    category: 'laptop',
+    search: '',
+    brands: ['Lenovo'],
+    families: ['IdeaPad'],
+    availability: 'all',
+    maxPriceIdr: 150000000,
+    specFilters: {},
+    sortBy: 'price_asc',
+  });
+  assert.ok(lenovoIdeaPad.length >= 10);
+  assert.ok(lenovoIdeaPad.some((p) => p.id === 'lenovo-ideapad-pro-5i'));
+
+  const sortedLaptops = filterAndSortProducts(SEED_PRODUCTS, {
+    category: 'laptop',
+    search: '',
+    brands: [],
+    families: [],
+    availability: 'all',
+    maxPriceIdr: 150000000,
+    specFilters: {},
+    sortBy: 'price_asc',
+  });
+  assert.ok(sortedLaptops.length >= 30);
 });
 
 test('hasSpecDifference detects identical vs differing specification rows', () => {
@@ -102,15 +130,17 @@ test('getLoyaltyTier and calculateEarnedPoints compute member progress accuratel
   assert.equal(calculateEarnedPoints(18499000), 1849);
 });
 
-test('parseCsvProducts parses CSV lines with header row', () => {
+test('parseCsvProducts parses CSV lines with header row including tablet category', () => {
   const csv = [
     'name,family,category,sku,price,stock',
     'ASUS Zenbook Duo,Zenbook,laptop,AS-UX8406,34999000,5',
     'ROG Harpe Ace,ROG,accessories,AS-MOU-HARPE,1999000,12',
+    'Lenovo Idea Tab Mini,Idea Tab,tablet,LN-TAB-MINI,3999000,8',
   ].join('\n');
   const parsed = parseCsvProducts(csv);
-  assert.equal(parsed.length, 2);
+  assert.equal(parsed.length, 3);
   assert.equal(parsed[0].sku, 'AS-UX8406');
   assert.equal(parsed[1].category, 'accessories');
-  assert.equal(parsed[1].stock, 12);
+  assert.equal(parsed[2].category, 'tablet');
+  assert.equal(parsed[2].stock, 8);
 });

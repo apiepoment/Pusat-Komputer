@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, Cpu, Laptop, Monitor, Router, Search, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, Building2, Cpu, Laptop, Monitor, Router, Search, ShieldCheck, Tablet, Wrench } from 'lucide-react';
 import type { AppView, CategoryId, PageBuilderBlock, Product } from '../types';
 import { CATEGORIES, HERO_IMAGE } from '../data/seedData';
 import { ProductCard } from './ProductCard';
@@ -21,6 +21,7 @@ const CATEGORY_ICONS: Record<string, typeof Laptop> = {
   laptop: Laptop,
   desktop: Cpu,
   monitor: Monitor,
+  tablet: Tablet,
   components: Wrench,
   networking: Router,
   accessories: ShieldCheck,
@@ -146,7 +147,7 @@ export function HomepageView({
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
                     {categoryTiles.map((cat) => {
                       const Icon = CATEGORY_ICONS[cat.id] || Laptop;
                       const count = products.filter((p) => p.category === cat.id).length;
@@ -269,22 +270,22 @@ export function HomepageView({
                     {[
                       {
                         label: 'Produktivitas & Mobilitas',
-                        title: 'Zenbook vs Vivobook S14',
-                        desc: 'Perbandingan bobot, baterai 70–75Wh, dan layar OLED untuk kerja hybrid maupun kuliah.',
-                        family: 'Zenbook',
+                        title: 'ASUS Zenbook vs Lenovo IdeaPad & Yoga',
+                        desc: 'Perbandingan bobot ultra-ringan, baterai seharian, dan layar OLED untuk kerja hybrid maupun kuliah.',
+                        family: 'IdeaPad',
                         category: 'laptop' as const,
                       },
                       {
                         label: 'Gaming & Kreator 3D',
-                        title: 'Memilih GPU RTX 50 Series',
-                        desc: 'Kapan memilih ROG Zephyrus G16 OLED, TUF Gaming F16, atau ProArt P16 PANTONE.',
-                        family: 'ROG',
+                        title: 'ROG Zephyrus vs Lenovo Legion & LOQ',
+                        desc: 'Panduan memilih laptop GPU RTX 50 Series dengan pendingin premium dan layar 165Hz–240Hz OLED.',
+                        family: 'Legion',
                         category: 'laptop' as const,
                       },
                       {
                         label: 'Kantor & Institusi',
-                        title: 'Standar Pengadaan ExpertBook & ExpertCenter',
-                        desc: 'Keamanan data TPM 2.0, manajemen IT, serta skema quotation dan faktur pajak B2B.',
+                        title: 'Pengadaan ExpertBook, ExpertCenter & IdeaCentre',
+                        desc: 'Solusi workstation dan tablet edukasi dengan skema quotation serta faktur pajak resmi B2B.',
                         family: 'ExpertBook',
                         category: 'laptop' as const,
                       },

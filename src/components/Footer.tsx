@@ -25,7 +25,7 @@ export function Footer({ onNavigate, onSelectCategory }: FooterProps) {
           <div className="space-y-4 lg:col-span-4">
             <p className="text-xl font-bold tracking-tight">Pusat Komputer</p>
             <p className="max-w-sm text-sm leading-relaxed text-white/70">
-              Platform e-commerce retail dan pengadaan B2B perangkat komputer ASUS-first di
+              Platform e-commerce retail dan pengadaan B2B perangkat komputer ASUS &amp; Lenovo di
               Indonesia. Spesifikasi terstruktur, perbandingan objektif, dan dukungan penuh.
             </p>
             <p className="text-xs text-white/50">
@@ -50,6 +50,11 @@ export function Footer({ onNavigate, onSelectCategory }: FooterProps) {
                 <li>
                   <button type="button" onClick={() => onSelectCategory('monitor')} className="hover:text-white">
                     Monitor
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={() => onSelectCategory('tablet')} className="hover:text-white">
+                    Tablet
                   </button>
                 </li>
                 <li>
@@ -108,7 +113,7 @@ export function Footer({ onNavigate, onSelectCategory }: FooterProps) {
           <div className="space-y-3 lg:col-span-3">
             <h3 className="text-sm font-semibold text-white">Info Promo &amp; Rilis Terbaru</h3>
             <p className="text-xs text-white/65">
-              Dapatkan kabar lini ASUS terbaru dan penawaran pengadaan korporat.
+              Dapatkan kabar lini ASUS &amp; Lenovo terbaru dan penawaran pengadaan korporat.
             </p>
             {subscribed ? (
               <div className="flex items-center gap-2 rounded-md border border-[#16834A]/50 bg-[#16834A]/15 px-3 py-2.5 text-xs text-emerald-200">
@@ -144,8 +149,9 @@ export function Footer({ onNavigate, onSelectCategory }: FooterProps) {
         <div className="flex flex-col gap-3 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Pusat Komputer. Seluruh hak cipta dilindungi.</p>
           <p>
-            Catatan: Spesifikasi mengacu pada referensi lini produk ASUS Indonesia (asus.com/id);
-            harga dan stok ditampilkan sebagai data simulasi katalog.
+            Catatan: Spesifikasi mengacu pada referensi lini produk ASUS Indonesia (asus.com/id),
+            Lenovo Indonesia (lenovo.com/id/id/c/laptops/ideapad/), serta brosur Lenovo SG Dec 2026
+            (harga SGD dikonversi sebagai simulasi IDR katalog).
           </p>
         </div>
       </div>

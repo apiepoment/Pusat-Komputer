@@ -128,6 +128,7 @@ export function filterAndSortProducts(products: Product[], filters: CatalogFilte
   const filtered = products.filter((p) => {
     if (p.dataStatus === 'Archived') return false;
     if (filters.category !== 'all' && p.category !== filters.category) return false;
+    if (filters.brands.length > 0 && !filters.brands.includes(p.brand)) return false;
     if (filters.families.length > 0 && !filters.families.includes(p.family)) return false;
     if (filters.availability !== 'all' && p.availability !== filters.availability) return false;
     if (getLowestPrice(p) > filters.maxPriceIdr) return false;
@@ -254,6 +255,7 @@ export function parseCsvProducts(rawCsv: string): Array<{
     'laptop',
     'desktop',
     'monitor',
+    'tablet',
     'components',
     'networking',
     'accessories',

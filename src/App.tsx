@@ -39,7 +39,7 @@ import { B2BPortalView } from './components/B2BPortalView';
 import { AdminDashboardView } from './components/AdminDashboardView';
 import { AiAssistantDrawer } from './components/AiAssistantDrawer';
 
-const STORAGE_KEY = 'pusat_komputer_state_v1';
+const STORAGE_KEY = 'pusat_komputer_state_v2';
 
 function loadInitialState(): StoreState {
   try {
@@ -68,9 +68,10 @@ export default function App() {
   const [filters, setFilters] = useState<CatalogFilters>({
     category: 'all',
     search: '',
+    brands: [],
     families: [],
     availability: 'all',
-    maxPriceIdr: 80000000,
+    maxPriceIdr: 150000000,
     specFilters: {},
     sortBy: 'popular',
   });
@@ -117,9 +118,10 @@ export default function App() {
     setFilters({
       category,
       search: '',
+      brands: [],
       families: family ? [family] : [],
       availability: 'all',
-      maxPriceIdr: 80000000,
+      maxPriceIdr: 150000000,
       specFilters: {},
       sortBy: 'popular',
     });
@@ -130,9 +132,10 @@ export default function App() {
     setFilters({
       category: 'all',
       search: query,
+      brands: [],
       families: [],
       availability: 'all',
-      maxPriceIdr: 80000000,
+      maxPriceIdr: 150000000,
       specFilters: {},
       sortBy: 'popular',
     });
