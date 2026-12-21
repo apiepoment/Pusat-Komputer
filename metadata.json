@@ -1,0 +1,6 @@
+{
+  "name": "Pusat Komputer",
+  "description": "Platform e-commerce retail B2C dan pengadaan B2B perangkat komputer dan teknologi ASUS-first di Indonesia, lengkap dengan perbandingan spesifikasi, checkout multi-metode, portal bisnis, page builder, POS, dan asisten belanja AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

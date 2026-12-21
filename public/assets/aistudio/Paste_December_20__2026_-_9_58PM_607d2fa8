@@ -1,0 +1,1150 @@
+# **Stage 03 — Visual Reverse Engineering & High-Fidelity UI/UX Blueprint**
+
+**Project: Pusat Komputer**
+
+Tahap ini menerjemahkan keputusan Stage 02 menjadi rancangan visual dan spesifikasi antarmuka yang siap diterapkan oleh UI/UX Designer maupun AI Coding Agent.
+
+Arah desain tetap mengacu pada pengalaman e-commerce BigCommerce—terutama struktur navigasi, pencarian produk, katalog, halaman detail produk, konversi checkout, dan pengelolaan toko—tetapi identitas visual, konten, dan pengalaman pengguna akan dibangun sebagai brand **Pusat Komputer**, bukan menyalin tampilan BigCommerce secara mentah.
+
+**Keputusan Stage 02 yang dipertahankan:**
+
+- Stack: Next.js + TypeScript, Node.js API, MySQL + Prisma.
+- Model bisnis: B2C + B2B.
+- Toko: single-store, bukan multi-vendor.
+- Katalog awal: ASUS-first, dengan arsitektur multi-brand.
+- Pembayaran: payment gateway + transfer manual.
+- Pengiriman: shipping aggregator.
+- Fitur: page builder, product comparison, WhatsApp, AI commerce, B2B quotation, loyalty, marketplace integration, dan POS.
+
+## **1. Visual Reverse Engineering — BigCommerce**
+
+[BigCommerce Ecommerce Tool | Toolio Tools](https://images.openai.com/static-rsc-4/8VB0CnCTY3sr3a75_nQUDqeRJBkRzhY8UxzsbE0pRgF80sM7zk2pXIZ56QViDx8jQ_oDa775bWEXvWKjdYUQl6fT7Dr_xXJRBnhD95gSOmaMPeg6o0MM0nHGlireDPlLNGVy2ji8p6nxCRos5xL8Cz-25U-xFcYc3OB4V5278HA?purpose=inline)
+
+[Lab - Create a Widget Template for Static Content | BigCommerce Docs](https://images.openai.com/static-rsc-4/FvwuT1oVphwZATZl5TNq5IxvkIt1-c_IZWfnOn8dhyBPTYu0LjF57VJucyfB3u4CQfIxGBQklJYlzgdUWbDSgIx0Rpiudw2J0LEbX7jfNmk8VNmzRN7YEMfC6JtdpQG5OZaLHHE6cLcvrtm7diuUZ_EN0C_FfIBZWQTUs3sGwgI?purpose=inline)
+
+Analisis berikut mengambil prinsip dan pola fitur dari referensi resmi BigCommerce. Ini merupakan *design translation*, bukan klaim bahwa semua halaman atau komponen BigCommerce memiliki satu template visual yang sama.
+
+| Area referensi         | Pola yang diadaptasi                                 | Penerapan Pusat Komputer                                  |
+| ---------------------- | ---------------------------------------------------- | --------------------------------------------------------- |
+| Storefront             | Navigasi jelas, hierarki konten, promosi terstruktur | Header katalog dengan mega menu                           |
+| Search & merchandising | Pencarian dan filter produk                          | Pencarian berdasarkan merek, seri, harga, dan spesifikasi |
+| Product page           | Informasi produk, gambar, varian, rekomendasi        | Detail produk teknis ASUS                                 |
+| Checkout               | Alur pembelian ringkas dan fleksibel                 | Checkout gateway dan transfer manual                      |
+| Store design           | Visual editing dan reusable blocks                   | Page builder internal                                     |
+| Omnichannel            | Pengelolaan kanal penjualan                          | Sinkronisasi marketplace dan POS                          |
+| B2B                    | Customer group pricing dan purchase order            | Akun perusahaan dan quotation                             |
+
+BigCommerce secara resmi menonjolkan visual editing, pencarian dan merchandising, katalog, checkout yang dapat dikustomisasi, integrasi marketplace, POS, dan B2B. Pola tersebut relevan dengan keputusan fitur Pusat Komputer.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.bigcommerce.com\&sz=32)
+
+BigCommerce+2
+
+
+
+**Prinsip desain yang akan diambil:**
+
+1. *Commerce-first:* pengguna dapat menemukan produk dan harga dengan cepat.
+2. *Information-rich:* spesifikasi teknis mudah dipindai dan dibandingkan.
+3. *Conversion-oriented:* tombol pembelian, ketersediaan, dan pengiriman terlihat jelas.
+4. *Operational clarity:* admin dapat mengelola katalog, pesanan, stok, dan kanal penjualan melalui struktur dashboard yang konsisten.
+5. *Composable:* halaman dibangun dari komponen yang dapat digunakan kembali.
+
+## **2. Final Visual Direction**
+
+# **PUSAT KOMPUTER**
+
+Brand direction
+
+# **TECHNOLOGY FOR EVERY POSSIBILITY.**
+
+Discover. Compare. Upgrade.
+
+**EXPLORE PRODUCTS →**
+
+Black · #111111
+
+White · #FFFFFF
+
+Orange · #FF6B00
+
+Charcoal · #333333
+
+Surface · #F5F5F5
+
+Border · #E5E5E5
+
+### **Typography**
+
+**Primary font: Host Grotesk**
+
+- Display: 48–64 px, bold.
+- H1: 36–44 px, bold.
+- H2: 28–32 px, semibold.
+- H3: 22–24 px, semibold.
+- Body: 14–16 px, regular.
+- Caption: 12 px.
+- Price: 22–28 px, bold.
+- SKU/specification: 12–14 px, medium.
+
+Gunakan Host Grotesk untuk seluruh antarmuka agar konsisten. Pastikan font file dan lisensinya tersedia di proyek sebelum implementasi.
+
+### **Visual characteristics**
+
+- Latar utama putih.
+- Header dan elemen promosi dapat menggunakan hitam.
+- Oranye hanya untuk CTA utama, harga promo, status penting, dan aksen.
+- Card menggunakan border tipis dan radius moderat.
+- Foto produk menggunakan background netral dan proporsi konsisten.
+- Hindari efek glassmorphism, gradient berlebihan, dan animasi dekoratif yang mengganggu informasi teknis.
+
+## **3. Storefront — Desktop Blueprint**
+
+Target desktop utama: lebar 1440 px. Grid konten menggunakan container maksimal sekitar 1280 px, dengan gutter 32–48 px.
+
+### **3.1 Homepage**
+
+[Online Computer Hardware Web Store UI Kit by Bitrix Infotech Pvt Ltd on Dribbble](https://images.openai.com/static-rsc-4/uAaw74KblADejz6hWeEWvQA9_zl4qRP5EQ2J6uN0qRwASZnL5amAqaUQ6_rSQjkcIG5Wm6lQaezfDeXDmXWcWS8zc4jITmXbeLlLGMWHg5SsA7FbA8teLw9GxUWhH_U9YxJlw6OdxdBnpouE17oZUEHPkl0xBwo3r8d0cYYDA_8?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/22833540-Online-Computer-Hardware-Web-Store-UI-Kit?utm_source=chatgpt.com)
+
+**Struktur halaman dari atas ke bawah:**
+
+| Section              | Isi dan perilaku                                              |
+| -------------------- | ------------------------------------------------------------- |
+| Announcement bar     | Promo, gratis ongkir jika berlaku, atau informasi layanan     |
+| Main header          | Logo, search bar, account, wishlist, cart                     |
+| Category navigation  | Laptop, Desktop, Monitor, Components, Networking, Accessories |
+| Hero banner          | Kampanye utama, visual produk ASUS, CTA                       |
+| Category shortcuts   | Kategori utama berbentuk tiles                                |
+| Featured deals       | Produk diskon dengan harga dan periode promo                  |
+| Best sellers         | Produk terlaris berdasarkan data penjualan                    |
+| ASUS collections     | Zenbook, Vivobook, ROG, TUF, ProArt, ExpertBook               |
+| Gaming section       | Laptop gaming, monitor, GPU, periferal                        |
+| Productivity section | Laptop bisnis, monitor, workstation                           |
+| B2B banner           | CTA konsultasi dan permintaan quotation                       |
+| Buying guide         | Artikel edukasi dan panduan memilih perangkat                 |
+| Brand showcase       | Logo merek yang tersedia                                      |
+| Newsletter           | Pendaftaran informasi promo                                   |
+| Footer               | Navigasi, kontak, kebijakan, pembayaran, pengiriman           |
+
+**Hero section yang direkomendasikan:**
+
+TECHNOLOGY COLLECTION
+
+# **UPGRADE YOURDIGITAL EXPERIENCE.**
+
+Temukan laptop, PC, monitor, dan perangkat teknologi untuk kebutuhan produktivitas maupun gaming.
+
+**Belanja Sekarang**
+
+Jelajahi Katalog →
+
+[ASUS ROG 2025: Новые игровые ноутбуки, которые изменят ваш опыт гейминга](https://images.openai.com/static-rsc-4/q5mGuHv_QrUchmRyEKROlWje0enG7bOUIEFrdgR-mKkVDnnqPFnFODwgHXewxGQt-dCjuwRNTZHIeZbgCkbLfwG9P5dKiPAWmPex2UaE0E0EGIDaRIlpekc5Bw8EG6KSIbgnH4cjqCnfC1ev3pSeowQ4AKhzIYyv1BrvR8X5ALA?purpose=inline)
+
+[mediapark.uz](https://mediapark.uz/blog/post/asus-rog-2025-oyin-tajribangizni-ozgartiradigan-yangi-geyming-noutbuklari?utm_source=chatgpt.com)
+
+Catatan: ini merupakan rancangan konten dan komposisi, bukan screenshot website final. Foto produk aktual harus menggunakan aset resmi yang berizin.
+
+### **3.2 Mega Menu**
+
+Desktop menggunakan dropdown lebar yang terbuka saat hover atau klik. Pengguna tetap dapat mengaksesnya melalui keyboard.
+
+Contoh struktur:
+
+```
+LAPTOP
+├── Consumer
+│   ├── Zenbook
+│   ├── Vivobook
+│   └── Chromebook
+├── Gaming
+│   ├── ROG
+│   └── TUF Gaming
+└── Business & Creator
+    ├── ExpertBook
+    └── ProArt
+
+DESKTOP & COMPONENTS
+├── Desktop PC
+├── All-in-One
+├── Mini PC
+├── Motherboard
+└── Graphics Card
+
+MONITOR & DISPLAY
+├── Gaming Monitor
+├── ProArt Monitor
+├── Eye Care Monitor
+└── Projector
+
+NETWORKING
+├── WiFi Router
+├── Mesh WiFi
+└── Business Networking
+```
+
+### **3.3 Product Listing Page (PLP)**
+
+["TECHMART" Electronics eCommerce Product Listing Concept by Irakli Pertenava on Dribbble](https://images.openai.com/static-rsc-4/LuPt1gIuIWrUeEXlt3eSqIgfrr5IHf3qF0pCE6SaRzh4AO7bc-r0hAc27QUaTj02s4KRgbEY_OO2XruX-rC7GlG_t_3lDmBkUTrZNbk1sHcZPFcNxg6b7aePLvY5TZpUOcliDmGmTbl9PYLfZsvd7W0VUNiP8hjudA-XJmDJTuw?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/26453339--TECHMART-Electronics-eCommerce-Product-Listing-Concept?utm_source=chatgpt.com)
+
+**Layout:**
+
+- Breadcrumb.
+- Judul kategori dan deskripsi SEO.
+- Banner kategori opsional.
+- Filter sidebar kiri sekitar 240 px.
+- Area produk di kanan.
+- Toolbar sort, jumlah produk, grid/list toggle.
+- Grid 3–4 kolom desktop.
+
+**Filter dinamis:**
+
+| Filter         | Contoh nilai               |
+| -------------- | -------------------------- |
+| Brand          | ASUS                       |
+| Product family | ROG, TUF, Zenbook          |
+| Price          | Rentang harga              |
+| Processor      | Intel Core, AMD Ryzen      |
+| GPU            | Integrated, NVIDIA GeForce |
+| RAM            | 8 GB, 16 GB, 32 GB         |
+| Storage        | 512 GB, 1 TB               |
+| Screen size    | 14", 15.6", 16"            |
+| Availability   | Ready stock, Pre-order     |
+| Rating         | Rating pelanggan           |
+
+Filter harus menyesuaikan jenis produk. Filter laptop tidak boleh otomatis muncul pada kategori router atau monitor.
+
+**Product card:**
+
+Ready Stock
+
+[Buy ASUS Vivobook 14 X1404VA-NK760WS 8GB RAM Laptop  | ASUS Store India](https://images.openai.com/static-rsc-4/zf7SLoDTuGRm6mRWf3S1Tv6-JR-5GcARAaJaN9b06AbhnOqlz1vErd6fnjy1sZQhyYkqBjukARQ9hLFJuuHlm1kpcZbZUt4WAZ-Mu-SBRjQnUJoqlqhGIyhHiq_y4c7xJS_4eBZjUMFNmE-S4vUPaZa-irDeni7gcc2XPjkk6vI?purpose=inline)
+
+ASUS · VIVOBOOK
+
+**ASUS Vivobook 14**
+
+Contoh tampilan spesifikasi singkat: RAM, SSD, prosesor.
+
+# **Rp XX.XXX.XXX**
+
+Harga contoh desain — bukan harga produk aktual.
+
+**Tambah ke Keranjang**
+
+Bandingkan
+
+Lihat detail →
+
+### **3.4 Product Detail Page (PDP)**
+
+[Online Shop redesign (Otto website) by Bahnam Rmz on Dribbble](https://images.openai.com/static-rsc-4/-drbQYyHG7x6bf6RnKs7JwRtEsO0P01z6ZghTC_4rC3yiyLnoU4OjukrRQ13okccC2POOTaWcLqKq71tewnO6FkIp9rq1_TFtX3yw6O28A5QY0Q0M_vNTMWl81_DN7UBPhsLmRW0bqXKSxD3OSZmGl7TQFJ2hYxEtsTDF5NudWg?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/25827518-Online-Shop-redesign-Otto-website?utm_source=chatgpt.com)
+
+**Layout desktop: 3 kolom**
+
+1. Galeri produk: sekitar 48% lebar konten.
+2. Informasi produk: sekitar 27%.
+3. Purchase panel: sekitar 25%, dapat dibuat sticky.
+
+**Urutan konten:**
+
+- Breadcrumb.
+- Brand dan product family.
+- Nama model lengkap.
+- SKU dan rating.
+- Galeri foto, video, thumbnail.
+- Harga dan promo yang berlaku.
+- Pilihan konfigurasi/varian.
+- Informasi stok.
+- Kuantitas.
+- Add to Cart dan Buy Now.
+- WhatsApp inquiry.
+- Estimasi pengiriman.
+- Deskripsi produk.
+- Spesifikasi teknis.
+- Review.
+- FAQ.
+- Produk terkait dan aksesoris kompatibel.
+
+**Tab spesifikasi harus mengikuti kategori.** Untuk laptop: processor, GPU, RAM, storage, display, connectivity, battery, OS, dimensions. Untuk monitor: panel, resolution, refresh rate, response time, color gamut, ports. Untuk router: Wi-Fi standard, band, throughput, ports, coverage, security.
+
+### **3.5 Product Comparison**
+
+[Product comparison UX – Designer Feed](https://images.openai.com/static-rsc-4/4Fyw-6pucrDlka9D21_WFd8ifQYQ1f3RS62wMhCPx_bpKm5uFiWPlSszV5SYlsci_pZIQduINHjg-_heK1jVm26-v7D969hNcQAjFvr_0X_uQLp3YXNoNVXhm7lJz9yA5ZabP4I8IquS83uB5nGCcf5BZPfKJHkOq7bPVbKn1FQ?purpose=inline)
+
+[designerfeed.org](https://designerfeed.org/product-comparison-ux/?utm_source=chatgpt.com)
+
+- Maksimal empat produk dalam satu sesi perbandingan.
+- Kolom produk sejajar.
+- Baris spesifikasi ditentukan berdasarkan kategori.
+- Perbedaan spesifikasi dapat di-highlight.
+- Harga, ketersediaan, dan CTA pembelian terlihat.
+- Tombol share menghasilkan URL perbandingan.
+
+### **3.6 Cart dan Checkout**
+
+[8 Web Design Goals To Select from](https://images.openai.com/static-rsc-4/FMUfIsUuFRX6QPIJBA64-9pykms8I-NqI4M945l1F63n2XuClSnkRQQz35a_U6fNxu7dQzVsbYxQR_hyKN3hO6n31vIpEeYt912SU01s7yDIic7_nYVVQnwpliTtq9ZAsFDAm6tif8VW-i66G5RC_pn_8LsAwyVW141e_J6GtKE?purpose=inline)
+
+[uxpilot.ai](https://uxpilot.ai/blogs/web-design-goals?utm_source=chatgpt.com)
+
+**Cart**
+
+- Daftar produk, varian, harga, jumlah, subtotal.
+- Ubah jumlah dan hapus item.
+- Voucher.
+- Estimasi pengiriman setelah alamat tersedia.
+- Ringkasan belanja.
+- CTA lanjut checkout.
+
+**Checkout — langkah yang direkomendasikan:**
+
+1. Informasi pelanggan.
+2. Alamat pengiriman.
+3. Pilihan kurir dan layanan.
+4. Metode pembayaran.
+5. Review pesanan.
+6. Konfirmasi dan halaman instruksi pembayaran.
+
+Payment gateway dan transfer manual harus mempunyai status transaksi yang berbeda. Status pembayaran hanya boleh berubah berdasarkan verifikasi server, bukan karena pengguna kembali ke halaman sukses.
+
+### **3.7 B2B Landing dan Quotation**
+
+[Amazon Business](https://images.openai.com/static-rsc-4/JIzCF7HZE1uASon1lP54mObKsP6zWtxE0wwiyZRYnUWxrFf75Ml3ltXAsCojGLv5iHMZHDLX86R4H87gYZ8upejgXrb7iwFDGMTDeaIkJB2nbHQIdagLz2koJJbADZ_xlRUonbcmzHfgPy-7DA3J_EO_VP1qG7jFZfT08dmrRzc?purpose=inline)
+
+[designnominees.com](https://www.designnominees.com/sites/amazon-business?utm_source=chatgpt.com)
+
+B2B harus memiliki jalur tersendiri dari storefront retail.
+
+**B2B landing page:**
+
+- Hero “Technology Procurement for Your Business”.
+- Penawaran pengadaan laptop dan perangkat kantor.
+- Keuntungan akun bisnis.
+- Form registrasi perusahaan.
+- CTA konsultasi dan quotation.
+- Proses pengadaan.
+- FAQ perusahaan.
+
+**Quotation workspace:**
+
+| Area              | Fungsi                         |
+| ----------------- | ------------------------------ |
+| Company profile   | Data perusahaan dan PIC        |
+| Product selection | Produk dan jumlah unit         |
+| Request quotation | Kirim permintaan harga         |
+| Sales review      | Admin menyusun penawaran       |
+| Negotiation       | Catatan dan revisi             |
+| Quote approval    | Persetujuan pelanggan          |
+| Purchase order    | Pembuatan PO                   |
+| Order conversion  | Quote diterima menjadi pesanan |
+
+Harga B2B dan diskon khusus tidak boleh bocor ke pengunjung umum.
+
+## **4. Storefront — Mobile Blueprint**
+
+Target desain: 390 px sebagai ukuran acuan, dengan dukungan mulai 320 px.
+
+[My UI/UX Design Collection - Programming - Nigeria](https://images.openai.com/static-rsc-4/eTiM-95y3ipjdxVVSihNfc5STMEx5TVFGSthBoSUTXVsBQHRGnykCQub6x3URX1Vx9ldENWp4iw8R0_D6I0VpnE5BXsthsUlaqiV4n_m6PLq_A8_Iof5eY2CDPwCyGQ2ll26vvUlW6W4x8olY63YWcM6EjDyBNuNPMeJuki0cYU?purpose=inline)
+
+**Mobile navigation:**
+
+- Header logo, cart, account.
+- Search bar mudah dijangkau.
+- Kategori horizontal scroll.
+- Menu kategori melalui drawer atau bottom sheet.
+- Filter melalui full-screen sheet.
+- Product grid dua kolom.
+- Sticky add-to-cart pada product detail.
+
+| Halaman       | Perilaku mobile                          |
+| ------------- | ---------------------------------------- |
+| Homepage      | Hero vertikal, section horizontal scroll |
+| Listing       | Filter dan sort dalam bottom sheet       |
+| Detail produk | Gallery swipe, CTA sticky bawah          |
+| Comparison    | Tabel horizontal scroll                  |
+| Cart          | Ringkasan pesanan dan checkout sticky    |
+| Checkout      | Form satu kolom dan progress indicator   |
+| B2B           | Form ringkas dan CTA WhatsApp            |
+
+**Mobile PDP — sticky purchase bar:**
+
+Harga
+
+**Rp XX.XXX.XXX**
+
+**Tambah**
+
+## **5. Customer Account Dashboard**
+
+[Lumiere Skin –  Cosmetics HTML Template | Codester](https://images.openai.com/static-rsc-4/DZr9J__GFOXrY8UQDVbo5bLmLs_juI7rAE6_KGxu74mvfmIi4NLKVgPaowy8-WTTjsFirdHqUidRaoXKMccrqgijb83p62HciVjXiauclyXQQF885e3PHiYnx_fA_9zYU8D17Qcix1zP9dwXKGcBiHfi4dkvIhI2sfYo-DPyNGU?purpose=inline)
+
+[codester.com](https://www.codester.com/items/63023/lumiere-skin-cosmetics-html-template?utm_source=chatgpt.com)
+
+### **Struktur menu**
+
+```
+MY ACCOUNT
+├── Overview
+├── Personal Information
+├── Address Book
+├── My Orders
+│   ├── Processing
+│   ├── Shipped
+│   └── Completed
+├── Wishlist
+├── Product Reviews
+├── Loyalty & Rewards
+├── Returns & Refunds
+├── Notifications
+└── Security Settings
+```
+
+**Dashboard overview:**
+
+- Greeting pelanggan.
+- Jumlah pesanan.
+- Pesanan terakhir dan status.
+- Pengiriman aktif.
+- Poin loyalty.
+- Wishlist.
+- Rekomendasi produk.
+
+Order detail menampilkan timeline status, alamat pengiriman, rincian pembayaran, nomor resi, dan invoice. Informasi sensitif hanya boleh diakses oleh pemilik akun yang berwenang.
+
+## **6. Admin Dashboard — High-Fidelity Blueprint**
+
+Admin menggunakan desain yang lebih padat informasi dibanding storefront. Prioritasnya adalah kecepatan kerja, keterbacaan tabel, konsistensi tindakan, dan kontrol akses.
+
+[Modern Admin Dashboard UI by Sujon Hossain for Oripio on Dribbble](https://images.openai.com/static-rsc-4/F1LrEPk3xWsZtJizjsXUyH8bG6nUeumhB1Bn0M8mz7jBHlHyveSJ0ponLYhfFAkq2hbBEaqq-1M9sTb0Eo9mp1fsYsjwikSsbniHEzeHF1ALHtyj-0ZIeiTFxGstPJ2tKhh41XbL6pxfXvCVLgnDzIfypHiHmeb84xiMiI0aa3M?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/26258286-Modern-Admin-Dashboard-UI?utm_source=chatgpt.com)
+
+### **6.1 Struktur global**
+
+**PUSAT KOMPUTER ADMIN**
+
+**MAIN MENU**
+
+**Dashboard**
+
+Products
+
+Categories
+
+Inventory
+
+Orders
+
+Customers
+
+B2B Commerce
+
+Marketing
+
+Page Builder
+
+AI Commerce
+
+Marketplace
+
+POS
+
+Reports
+
+Settings
+
+## **Dashboard**
+
+Store performance overview
+
+Revenue
+
+## **Rp --**
+
+Orders
+
+## **--**
+
+Customers
+
+## **--**
+
+Pending
+
+## **--**
+
+**Sales Overview**
+
+Illustrative chart — actual data comes from sales records.
+
+### **6.2 Admin navigation and page inventory**
+
+| Module         | Submenu / halaman utama                            |
+| -------------- | -------------------------------------------------- |
+| Dashboard      | Overview, sales analytics                          |
+| Catalog        | Products, variants, categories, brands, attributes |
+| Product Import | Import jobs, mapping, validation, approval         |
+| Inventory      | Stock, warehouses, stock movement, adjustments     |
+| Orders         | All orders, payment verification, returns, refunds |
+| Customers      | Retail customers, customer groups, reviews         |
+| B2B Commerce   | Companies, users, quotations, purchase orders      |
+| Marketing      | Coupons, promotions, loyalty, campaigns            |
+| Storefront CMS | Pages, banners, navigation, page builder           |
+| AI Commerce    | Assistant settings, knowledge, recommendations     |
+| Communication  | WhatsApp, templates, conversations                 |
+| Payment        | Gateway, bank accounts, transactions               |
+| Shipping       | Aggregator, services, shipment tracking            |
+| Channels       | Marketplace accounts, SKU mapping, sync logs       |
+| POS            | Register, cashiers, shifts, transactions           |
+| Reports        | Sales, product, inventory, customer, channel       |
+| System         | Users, roles, permissions, audit logs, settings    |
+
+### **6.3 Product Management**
+
+[E-Commerce Product Management Dashboard UI Design by Rahat Kabir for Nuvelabs on Dribbble](https://images.openai.com/static-rsc-4/bGa4kNwISe6C0OMnm31tQ7wMw-rgAaAeo8pQahVY6GX7VJtEtrqEdNR0tShg7COxbQJMzlG3LjshHhzvOrl9CgW6wwOXGtLH4MubRztD8NnmQIS2ReWgEj8PwGi0wpdSiIH3qvBoac-l1yCnsc1TRrioWBpt-3E_yOlDzIlPD0E?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/27224242-E-Commerce-Product-Management-Dashboard-UI-Design?utm_source=chatgpt.com)
+
+**Product listing columns:**
+
+- Checkbox.
+- Product thumbnail.
+- Product name.
+- SKU.
+- Brand.
+- Category.
+- Retail price.
+- Stock.
+- Status.
+- Updated at.
+- Actions.
+
+**Product editor menggunakan tab:**
+
+1. General information.
+2. Media gallery.
+3. Product variants.
+4. Technical specifications.
+5. Retail pricing.
+6. B2B pricing.
+7. Inventory.
+8. Shipping information.
+9. SEO.
+10. Marketplace mapping.
+11. Source and verification.
+
+Product import harus mempunyai proses tersendiri:
+
+```
+Upload PDF / CSV / XLSX
+        ↓
+Extract / Parse
+        ↓
+Map Fields
+        ↓
+Validate Data
+        ↓
+Detect Duplicates
+        ↓
+Review & Correct
+        ↓
+Admin Approval
+        ↓
+Publish to Catalog
+```
+
+**Aturan penting:** data dari product guide ASUS tidak otomatis dianggap sebagai harga jual, stok aktual, atau data yang telah disetujui. Data teknis perlu menyimpan sumber dokumen dan halaman, lalu melewati verifikasi.
+
+### **6.4 Order Management**
+
+[Order Dashboard designs, themes, templates and downloadable graphic elements on Dribbble](https://images.openai.com/static-rsc-4/LeOQxrAMLz8c-T9FDVEEaBwSK7Ab-CE78Lkk23jYk1SFB8UG4497KxT4cutCeKpzRsyi-nGBkxQiViRvgcrMxTqsXyxrse4EpsDZMDMUaPmis9X0Tv4O_Wy9y5VOc-mZezbZ7Cmm1v2qQrRkGY1rVuUDz7KNDUm4oCyNvKEUVkU?purpose=inline)
+
+[dribbble.com](https://dribbble.com/tags/order-dashboard?utm_source=chatgpt.com)
+
+Admin order detail mempunyai:
+
+- Customer information.
+- Item list dan snapshot harga.
+- Payment information.
+- Shipping details.
+- Status timeline.
+- Internal notes.
+- Customer communication.
+- Invoice dan bukti transfer.
+- Refund/return actions sesuai permission.
+
+### **6.5 Page Builder**
+
+[Ecommerce shop page builder cms saas product by Rezwan for Creative Aliens on Dribbble](https://images.openai.com/static-rsc-4/1bRNNMICrFWGUyLCm3q-ilfisD458PSS9KNWMTBpv44z9mkgxmH-4dSJE1RlMyyCt5nauJaAtfCM8_feInGUeqOYhZc_N4LlWepYQHYqWxpkG0x4bC0so2O3IL3Tv2OHUojk06VHz-c3-rH3W0Bw6hhX0LXI-G49aJAOYpiGy3c?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/19625610-Ecommerce-shop-page-builder-cms-saas-product?utm_source=chatgpt.com)
+
+**Tata letak editor:**
+
+| Area          | Fungsi                                               |
+| ------------- | ---------------------------------------------------- |
+| Top toolbar   | Page title, undo/redo, device preview, save, publish |
+| Left panel    | Component library                                    |
+| Canvas        | Area visual halaman                                  |
+| Right panel   | Styling dan konfigurasi blok                         |
+| Bottom/status | Save status, validation, revision                    |
+
+**Component library:**
+
+- Hero banner.
+- Image with text.
+- Product grid.
+- Product carousel.
+- Category tiles.
+- Brand showcase.
+- Promotional banner.
+- Countdown.
+- Video.
+- Text/rich content.
+- FAQ accordion.
+- Testimonial.
+- Newsletter.
+- CTA.
+- B2B inquiry block.
+
+**Workflow:** Draft → Preview → Validation → Approval (opsional) → Publish → Revision.
+
+Editor tidak boleh mengizinkan arbitrary JavaScript. Blok harus berasal dari komponen terdaftar, dengan schema konfigurasi yang tervalidasi.
+
+### **6.6 Marketplace Control Center**
+
+[RankMetrics | Gestão profissional para sellers](https://images.openai.com/static-rsc-4/nF8k3_lO39S8bptUWM-pG5jYHBcGzXCmG_XVFczuL84CVAqpOmaKX34FyNUI0T_hI_OBcA4gKG5trS5-gfeE1RXqmhdTXm6MJX1Li0OF9L8wuPLuKIEVISv-VLeXaAfoSMALO4bQnWBRXmjuOyTlQYA2XoEx4fIjmriWctFYGiI?purpose=inline)
+
+[rankmetrics.com.br](https://www.rankmetrics.com.br/?utm_source=chatgpt.com)
+
+Dashboard integrasi menampilkan:
+
+- Koneksi akun marketplace.
+- Status API.
+- Produk yang sudah dipetakan.
+- SKU yang belum dipetakan.
+- Status sinkronisasi harga dan stok.
+- Pesanan masuk.
+- Error log dan retry.
+- Riwayat aktivitas.
+
+Integrasi Shopee, Tokopedia, dan TikTok Shop harus melalui API resmi dan persetujuan akses yang tersedia. Jangan mengandalkan scraping sebagai mekanisme sinkronisasi utama.
+
+### **6.7 POS**
+
+[PT Digital Decision Indonesia — Partner Odoo Riau & Software House Pekanbaru](https://images.openai.com/static-rsc-4/9PYQs_OBV_k0m1Xw2Vtaz1FH1scmpcf4-jALPz0UjoI5tCqsPjj6SEZ9yq9BlpjOnHpognzeIsCwhrVyvi2HRbTEzl-j26i2X_vQ7OU-WPSNGmB91DXzqsdUuiWfwAoFsUy2z_PxPcg6p5w3TfhtlhmFKYeZxb4epoFbdPVg3Ag?purpose=inline)
+
+[digision.id](https://digision.id/?utm_source=chatgpt.com)
+
+**Layout kasir:**
+
+- Kiri: pencarian produk, kategori, barcode.
+- Tengah: katalog produk.
+- Kanan: cart dan ringkasan pembayaran.
+- Footer: metode pembayaran, hold cart, checkout.
+
+Fitur:
+
+- Kasir dan shift.
+- Tambah produk melalui pencarian/barcode.
+- Diskon sesuai permission.
+- Pembayaran tunai, transfer, QRIS jika provider tersedia.
+- Cetak/kirim struk.
+- Rekonsiliasi kas.
+- Pengurangan stok terpusat.
+
+Offline mode harus diperlakukan sebagai fitur terencana dengan antrean transaksi dan mekanisme sinkronisasi aman, bukan mengasumsikan seluruh transaksi dapat langsung diselesaikan offline.
+
+### **6.8 AI Commerce Console**
+
+[Siesta AI | AI for E-Commerce](https://images.openai.com/static-rsc-4/l25VLs4iGqcFvyLzjHDao32ghNOkjYeJKODBZTuvVLdtxG7XMkIm4pfxJ1w6kmMsyecvdtz3qzL04SV6zvTlIK51Ng3RORCXh9OI9C1lqSwqL3MYjlgFxMjgfycTk7fStr5duVtPFPbvcu33xJrLS35Vvg9mvB7A5-u5xu8hLnA?purpose=inline)
+
+[siesta.ai](https://siesta.ai/industries/e-commerce?utm_source=chatgpt.com)
+
+Fungsi:
+
+- Konfigurasi asisten belanja.
+- Sumber knowledge dari katalog terverifikasi.
+- Product recommendation rules.
+- Riwayat percakapan.
+- Analisis pertanyaan pelanggan.
+- Generator deskripsi dan SEO.
+- Evaluasi jawaban AI.
+
+AI harus menyebutkan jika spesifikasi, harga, atau stok belum diketahui. AI tidak boleh membuat klaim stok/harga sendiri, menampilkan data pelanggan lain, atau melakukan transaksi tanpa otorisasi dan konfirmasi yang tepat.
+
+## **7. Design System & Component Library**
+
+### **7.1 Design tokens**
+
+```
+:root {
+  /* Brand */
+  --color-brand-black: #111111;
+  --color-brand-white: #FFFFFF;
+  --color-brand-orange: #FF6B00;
+
+  /* Neutral */
+  --color-neutral-900: #111111;
+  --color-neutral-800: #333333;
+  --color-neutral-600: #666666;
+  --color-neutral-400: #A3A3A3;
+  --color-neutral-200: #E5E5E5;
+  --color-neutral-100: #F5F5F5;
+
+  /* Semantic */
+  --color-success: #16834A;
+  --color-warning: #D98A00;
+  --color-danger: #D92D20;
+  --color-info: #2672C9;
+
+  /* Typography */
+  --font-primary: "Host Grotesk", sans-serif;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Layout */
+  --container-max: 1280px;
+  --header-height: 76px;
+}
+```
+
+### **7.2 Spacing scale**
+
+| Token    | Value |
+| -------- | ----- |
+| space-1  | 4 px  |
+| space-2  | 8 px  |
+| space-3  | 12 px |
+| space-4  | 16 px |
+| space-5  | 20 px |
+| space-6  | 24 px |
+| space-8  | 32 px |
+| space-10 | 40 px |
+| space-12 | 48 px |
+| space-16 | 64 px |
+
+### **7.3 Component inventory**
+
+| Component      | Variants / states                          |
+| -------------- | ------------------------------------------ |
+| Button         | Primary, secondary, outline, ghost, danger |
+| Input          | Default, focus, error, disabled            |
+| Search         | Header, page, autocomplete                 |
+| Select         | Single, multi-select                       |
+| Checkbox       | Default, checked, disabled                 |
+| Badge          | Promo, stock, status                       |
+| ProductCard    | Default, compact, horizontal               |
+| PriceDisplay   | Normal, discount, B2B                      |
+| ProductGallery | Image, video, zoom                         |
+| FilterGroup    | Checkbox, range, dropdown                  |
+| DataTable      | Sort, filter, pagination, bulk action      |
+| Modal          | Confirmation, form, preview                |
+| Drawer         | Cart, filters, product detail              |
+| Toast          | Success, error, warning, info              |
+| Tabs           | Default, scrollable                        |
+| Breadcrumb     | Desktop, mobile                            |
+| Pagination     | Standard, compact                          |
+| EmptyState     | No data, no search result                  |
+| Skeleton       | Card, table, page                          |
+| StatusTimeline | Order, shipment, quotation                 |
+
+### **7.4 UI states yang wajib**
+
+Setiap halaman harus mempunyai desain dan implementasi untuk:
+
+- Loading dan skeleton.
+- Empty state.
+- Error dan retry.
+- Success feedback.
+- Disabled state.
+- Validation error.
+- Permission denied.
+- Network offline.
+- Data stale.
+- Partial failure.
+
+## **8. Interactive Prototype Specification**
+
+Prototype tidak cukup hanya menampilkan screenshot. Setiap alur utama harus mempunyai interaksi yang dapat diuji.
+
+| Prototype        | Interaksi wajib             | Expected result                   |
+| ---------------- | --------------------------- | --------------------------------- |
+| Homepage         | Klik kategori dan pencarian | Membuka katalog relevan           |
+| Mega menu        | Hover, klik, keyboard       | Menu terbuka dan dapat dipilih    |
+| Product listing  | Filter, sort, pagination    | Daftar produk berubah             |
+| Product detail   | Ganti varian, quantity      | Harga dan SKU sesuai varian       |
+| Comparison       | Tambah/hapus produk         | Tabel diperbarui                  |
+| Cart             | Ubah quantity, hapus item   | Subtotal berubah                  |
+| Checkout         | Pilih kurir dan pembayaran  | Ringkasan diperbarui              |
+| Customer account | Buka order                  | Detail dan status tampil          |
+| B2B              | Ajukan quotation            | Permintaan tersimpan              |
+| Admin product    | Edit dan publish            | Status produk berubah sesuai izin |
+| Page builder     | Drag/drop block             | Canvas berubah                    |
+| Marketplace      | Retry sync                  | Job sinkronisasi berjalan         |
+| POS              | Tambah produk, checkout     | Transaksi dan stok tercatat       |
+| AI assistant     | Tanya rekomendasi           | Jawaban berbasis katalog          |
+
+**Kriteria prototyping:** gunakan data dummy yang diberi label jelas. Jangan menggunakan harga atau stok palsu seolah-olah data transaksi aktual.
+
+## **9. Responsive & Accessibility Specification**
+
+| Breakpoint    | Lebar        | Perilaku                            |
+| ------------- | ------------ | ----------------------------------- |
+| Small mobile  | 320–374 px   | Layout satu kolom, navigasi ringkas |
+| Mobile        | 375–767 px   | Product grid dua kolom              |
+| Tablet        | 768–1023 px  | Sidebar filter collapsible          |
+| Desktop       | 1024–1439 px | Layout standar                      |
+| Large desktop | ≥1440 px     | Container maksimal dan whitespace   |
+
+Aksesibilitas:
+
+- Kontras teks memenuhi WCAG AA.
+- Semua fungsi dapat dijalankan dengan keyboard.
+- Fokus keyboard terlihat.
+- Form mempunyai label dan pesan error.
+- Gambar produk mempunyai alt text.
+- Status tidak dibedakan hanya berdasarkan warna.
+- Target sentuh mobile minimal sekitar 44 × 44 px.
+
+## **10. Design-to-Code Architecture**
+
+Struktur aplikasi yang direkomendasikan:
+
+```
+pusat-komputer/
+├── apps/
+│   ├── storefront/
+│   │   ├── app/
+│   │   │   ├── (store)/
+│   │   │   ├── account/
+│   │   │   ├── business/
+│   │   │   ├── checkout/
+│   │   │   └── products/
+│   │   ├── components/
+│   │   └── features/
+│   │
+│   ├── admin/
+│   │   ├── app/
+│   │   ├── components/
+│   │   └── features/
+│   │
+│   └── api/
+│       ├── src/
+│       │   ├── modules/
+│       │   ├── common/
+│       │   ├── integrations/
+│       │   └── infrastructure/
+│       └── prisma/
+│
+├── packages/
+│   ├── ui/
+│   ├── design-tokens/
+│   ├── types/
+│   ├── validation/
+│   └── config/
+│
+├── docs/
+│   ├── product/
+│   ├── design/
+│   ├── architecture/
+│   ├── api/
+│   ├── integrations/
+│   └── testing/
+│
+└── MASTER_SKILL.md
+```
+
+**Prinsip implementasi:**
+
+- Storefront dan admin berbagi design tokens serta komponen dasar, tetapi tidak harus memakai layout yang sama.
+- Semua data transaksi bersumber dari API.
+- Validasi harga, stok, diskon, dan permission dilakukan di server.
+- Komponen UI tidak boleh mengandung aturan bisnis yang menjadi sumber kebenaran transaksi.
+- Page builder menggunakan schema blok yang tervalidasi.
+- Integrasi eksternal menggunakan adapter agar provider dapat diganti.
+
+## **11. Visual Production Roadmap**
+
+Saya merekomendasikan pengerjaan Stage 03 dibagi menjadi lima paket desain supaya hasilnya tidak terlalu luas sekaligus sulit divalidasi.
+
+| Paket                    | Output                                            | Prioritas |
+| ------------------------ | ------------------------------------------------- | --------- |
+| 01 — Storefront          | Homepage, mega menu, PLP, PDP, comparison         | P0        |
+| 02 — Purchase Experience | Cart, checkout, payment, order tracking           | P0        |
+| 03 — Customer & B2B      | Customer dashboard, business portal, quotation    | P1        |
+| 04 — Admin & CMS         | Admin dashboard, product management, page builder | P1        |
+| 05 — Omnichannel         | Marketplace, POS, AI commerce                     | P2        |
+
+### **Urutan desain yang harus dikerjakan**
+
+1. **Homepage desktop dan mobile**
+
+   Menetapkan visual identity, header, navigasi, hero, kategori, dan product card.
+2. **Product listing dan detail produk**
+
+   Menetapkan pola katalog ASUS, filter teknis, spesifikasi, dan pembelian.
+3. **Cart dan checkout**
+
+   Menyelesaikan pengalaman transaksi B2C.
+4. **Admin dashboard dan product management**
+
+   Menyelesaikan operasional inti toko.
+5. **B2B portal dan quotation**
+
+   Menyelesaikan pengalaman pengadaan perusahaan.
+6. **Page builder, marketplace, POS, dan AI**
+
+   Menyelesaikan fitur ekspansi dan diferensiasi.
+
+## **12. Acceptance Criteria Stage 03**
+
+Stage 03 dianggap selesai apabila:
+
+- Seluruh halaman utama memiliki high-fidelity design desktop dan mobile.
+- Design system memiliki warna, typography, spacing, radius, shadow, dan component variants.
+- Komponen utama memiliki state normal, hover, focus, loading, error, disabled, dan empty.
+- Mega menu dan navigasi mobile sudah ditentukan.
+- Product listing mendukung filter berdasarkan spesifikasi kategori.
+- Product detail mendukung varian dan spesifikasi teknis.
+- Comparison memiliki tabel dinamis.
+- Cart dan checkout memiliki alur interaktif.
+- Dashboard pelanggan dan B2B memiliki struktur lengkap.
+- Admin dashboard memiliki seluruh modul yang dipilih.
+- Page builder memiliki spesifikasi interaksi dan schema blok.
+- Marketplace dan POS memiliki workflow operasional.
+- AI commerce mempunyai batasan dan sumber data yang jelas.
+- Seluruh prototype utama dapat diuji.
+- Seluruh desain dapat diterjemahkan menjadi komponen Next.js.
+
+## **13. Master Prompt untuk AI UI/UX Designer**
+
+Prompt berikut dapat digunakan sebagai instruksi utama ketika mengerjakan desain di Figma atau AI design tools.
+
+# MASTER PROMPT — PUSAT KOMPUTER
+
+## Stage 03: Visual Reverse Engineering & High-Fidelity UI/UX
+
+### ROLE
+
+Act as a Senior Product Designer, E-commerce UX Architect, Design System Engineer, and Visual Reverse Engineering Specialist.
+
+Your task is to design a complete, production-ready e-commerce platform called **Pusat Komputer**.
+
+### PROJECT CONTEXT
+
+Pusat Komputer is a single-store computer and technology e-commerce platform inspired by BigCommerce's commerce experience and feature architecture.
+
+The platform supports:
+
+- B2C retail customers.
+- B2B corporate procurement.
+- ASUS-first product catalog.
+- Multi-brand extensible architecture.
+- Online and offline payment methods.
+- Shipping aggregator.
+- Product comparison.
+- WhatsApp commerce.
+- AI shopping assistant.
+- B2B quotation and purchase orders.
+- Loyalty program.
+- Visual page builder.
+- Marketplace integrations.
+- Point of Sale.
+
+BigCommerce is a design and functionality reference, not a template to copy. Create an original Pusat Komputer experience.
+
+### BRAND IDENTITY
+
+Brand: Pusat Komputer
+
+Visual direction: Modern Technology Commerce, Minimalist, High Contrast, Premium, Conversion-Oriented.
+
+Color palette:
+
+- Black: #111111
+- White: #FFFFFF
+- Orange: #FF6B00
+- Charcoal: #333333
+- Light Gray: #F5F5F5
+- Border: #E5E5E5
+
+Typography:
+
+- Primary: Host Grotesk
+- Strong editorial hierarchy.
+- Clear technical specification typography.
+- High readability.
+
+### DESIGN REQUIREMENTS
+
+Create complete high-fidelity designs for:
+
+1. Storefront
+   - Homepage
+   - Mega menu
+   - Product listing
+   - Category pages
+   - Product detail
+   - Product comparison
+   - Search results
+   - Shopping cart
+   - Checkout
+   - Order confirmation
+2. Customer Portal
+   - Login and registration
+   - Dashboard
+   - Profile
+   - Addresses
+   - Orders
+   - Wishlist
+   - Rewards
+   - Reviews
+   - Returns
+3. B2B Portal
+   - Business landing page
+   - Company registration
+   - Business dashboard
+   - Bulk ordering
+   - Product catalog
+   - Quotations
+   - Quotation negotiation
+   - Purchase orders
+   - Invoices
+4. Admin Dashboard
+   - Analytics dashboard
+   - Product management
+   - Product editor
+   - Product import
+   - Inventory
+   - Orders
+   - Customers
+   - B2B management
+   - Marketing
+   - Payment
+   - Shipping
+   - Reports
+   - Settings
+5. Advanced Modules
+   - Visual Page Builder
+   - Marketplace Control Center
+   - POS interface
+   - AI Commerce Console
+   - WhatsApp communication management
+   - Loyalty management
+
+### RESPONSIVE DESIGN
+
+Provide desktop, tablet, and mobile variants.
+
+Prioritize:
+
+- Mobile-first interactions.
+- Responsive product cards.
+- Mobile filter drawers.
+- Sticky purchase CTA.
+- Accessible navigation.
+- Readable product specifications.
+- Responsive admin tables.
+
+### DESIGN SYSTEM
+
+Build a reusable design system:
+
+- Color tokens.
+- Typography tokens.
+- Spacing.
+- Layout grids.
+- Buttons.
+- Inputs.
+- Cards.
+- Product cards.
+- Tables.
+- Badges.
+- Navigation.
+- Dialogs.
+- Drawers.
+- Tabs.
+- Toasts.
+- Empty states.
+- Skeletons.
+- Form validation states.
+
+### INTERACTION REQUIREMENTS
+
+Design interactive prototypes for:
+
+- Product search.
+- Category navigation.
+- Product filtering.
+- Product comparison.
+- Variant selection.
+- Add to cart.
+- Checkout.
+- Payment selection.
+- Order tracking.
+- B2B quotation.
+- Product management.
+- Page builder drag and drop.
+- Marketplace synchronization.
+- POS checkout.
+- AI product recommendation.
+
+### TECHNICAL HANDOFF
+
+The designs must be implementable using:
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Node.js API
+- MySQL
+- Prisma ORM
+
+Use reusable components and clear component naming.
+
+Every screen must include:
+
+- Page structure.
+- Component hierarchy.
+- Responsive behavior.
+- Interaction states.
+- Data requirements.
+- Validation behavior.
+- Navigation destinations.
+
+### QUALITY STANDARD
+
+The final result must look like a polished, modern technology retailer, not a generic template.
+
+Prioritize product discovery, technical information clarity, purchase conversion, and operational usability.
+
+Do not invent real product prices, inventory, or specifications. Use clearly labeled placeholder data until verified catalog data is available.
+
+Deliver a complete design specification and implementation handoff suitable for a professional development team and AI Coding Agent.
+
+## **14. Referensi Resmi untuk Visual Research**
+
+- [BigCommerce — Official Homepage](https://www.bigcommerce.com/?utm_source=chatgpt.com)
+- [BigCommerce — Product Features](https://www.bigcommerce.com/product/?utm_source=chatgpt.com)
+- [BigCommerce — Store Design](https://www.bigcommerce.com/product/store-design/?utm_source=chatgpt.com)
+- [BigCommerce — Checkout](https://www.bigcommerce.com/product/checkout/?utm_source=chatgpt.com)
+- [BigCommerce — Web Pages and Page Builder](https://support.bigcommerce.com/s/article/Web-Pages?language=en_US\&r=330\&utm_source=chatgpt.com)
+- [BigCommerce — Category and Product Page Features](https://assets.ctfassets.net/wowgx05xsdrr/qsXnWpuimX9DpgAarMqkb/39c19ffe898dd017955a4c1a553ba5a5/BigCommerce-en-US-features.pdf?utm_source=chatgpt.com#page=4)
+
+## **Rekomendasi langkah pengerjaan berikutnya**
+
+Saya menyarankan kita tidak langsung mendesain seluruh halaman sekaligus. Mulai dengan **Paket 01 — Complete Storefront High-Fidelity Design**, yaitu Homepage, Header & Mega Menu, Product Listing, Product Detail, Product Comparison, serta versi desktop dan mobile.
+
+Paket ini akan menjadi fondasi visual seluruh Pusat Komputer sebelum kita meneruskan ke checkout, B2B, dan admin dashboard.

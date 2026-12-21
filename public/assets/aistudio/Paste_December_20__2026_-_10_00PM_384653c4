@@ -1,0 +1,1755 @@
+# **STAGE 02 — FINAL PRODUCT SPECIFICATION & UI/UX BLUEPRINT**
+
+## **PUSAT KOMPUTER — Technology E-Commerce Platform**
+
+Product decisions finalized
+
+Stage 02
+
+AI Coding Agent Ready
+
+**Pusat Komputer** akan dikembangkan sebagai platform e-commerce retail dan B2B yang mengintegrasikan penjualan produk komputer, pengadaan perangkat perusahaan, pengelolaan katalog, pembayaran, pengiriman, serta layanan pelanggan.
+
+Referensi utama pengalaman platform adalah BigCommerce, dengan identitas visual Pusat Komputer sendiri.
+
+Arah pengembangan ini bukan marketplace multi-vendor. Pusat Komputer tetap menjadi satu toko dengan satu pengelola utama, tetapi memiliki kemampuan integrasi ke marketplace eksternal dan POS.
+
+## **1. Final Product Decisions**
+
+# **PUSAT KOMPUTER**
+
+## Your Technology. Your Productivity.
+
+Technology stack
+
+**Next.js + Node.js API**
+
+Database
+
+**MySQL**
+
+Business model
+
+**B2C + B2B**
+
+Store architecture
+
+**Single-store**
+
+Payment
+
+**Gateway + Manual**
+
+Shipping
+
+**Aggregator API**
+
+Product catalog
+
+**ASUS-first**
+
+Currency
+
+**IDR**
+
+**Selected additional capabilities**
+
+Page Builder
+
+Product Comparison
+
+WhatsApp Assistant
+
+AI Commerce
+
+B2B Quotation
+
+Loyalty Points
+
+Marketplace Integration
+
+POS Integration
+
+### **1.1 Keputusan arsitektur penting**
+
+| Area              | Final decision                |
+| ----------------- | ----------------------------- |
+| Frontend          | Next.js + React + TypeScript  |
+| Backend API       | Node.js + TypeScript          |
+| API architecture  | REST API                      |
+| Database          | MySQL                         |
+| ORM               | Prisma                        |
+| UI framework      | Tailwind CSS                  |
+| Component library | shadcn/ui                     |
+| Server state      | TanStack Query                |
+| Client state      | Zustand                       |
+| Validation        | Zod                           |
+| Authentication    | Secure session / JWT strategy |
+| Cache             | Redis                         |
+| Background jobs   | Redis-backed queue            |
+| File storage      | S3-compatible storage         |
+| API documentation | OpenAPI / Swagger             |
+| Testing           | Vitest + Playwright           |
+| Deployment        | Docker-ready                  |
+
+**Rekomendasi struktur backend:** modular monolith menggunakan Node.js dengan NestJS. Ini memberikan pemisahan domain yang baik tanpa kompleksitas microservices sejak awal.
+
+Teknologi final ini menggantikan rekomendasi Laravel pada Stage 01 karena keputusan terbaru adalah `next-api`.
+
+## **2. Product Vision & Business Model**
+
+### **2.1 Business model: B2C + B2B**
+
+Pusat Komputer mempunyai dua jalur penjualan yang saling terintegrasi.
+
+**B2C — Retail**
+
+[Nos prestations de service pour vous | Fust](https://images.openai.com/static-rsc-4/N0dyaLUxU0nRVFVh1TYLlKHQVoeT59PgN72vCiEw5q3oUgAlAh_L6M_o2pMDOOgAA8p7mHLkr_XEXzyIF3M944ar4WGnEiFb9OiI6-8k9zcar1WKnGSMVUKAARmbgEJw7mJdSYNEEVWv23pJa7rzyJdKQCMSRIpwqTrDxtfDHxQ?purpose=inline)
+
+Pelanggan individu membeli produk melalui katalog, keranjang, checkout, dan pembayaran online.
+
+- Retail pricing
+- Promo dan diskon
+- Loyalty points
+- Wishlist
+- Product comparison
+
+**B2B — Business**
+
+[IT Procurement Insights for Growing Businesses | TechGuide](https://images.openai.com/static-rsc-4/Fqqyh9K3tC8AsE7zO9PjM3cZ5AOORco7CnwfZWR3iaDyZXQlNmUlCi_oqSK1mn7unmbUxizSd2wdNACmJHnFqFW0C9I91gIPKzxLM_O3vXZAml9gWPU93Yzkhy5Iv2OzDKCXNDdLoP2_rpkGMML6fwrL1L1Dl2VRbHOotEUN6Qs?purpose=inline)
+
+Perusahaan dan institusi melakukan pengadaan komputer dalam jumlah banyak melalui proses quotation.
+
+- Wholesale pricing
+- Bulk ordering
+- Request quotation
+- Purchase order
+- Company account
+
+### **2.2 Target customer**
+
+| Segmen          | Kebutuhan                            |
+| --------------- | ------------------------------------ |
+| Mahasiswa       | Laptop kuliah dan produktivitas      |
+| Gamer           | Laptop gaming, monitor, GPU          |
+| Content creator | Laptop creator, monitor profesional  |
+| Developer       | Laptop high-performance, workstation |
+| Freelancer      | Perangkat kerja                      |
+| UMKM            | Komputer dan networking              |
+| Perusahaan      | Pengadaan perangkat IT               |
+| Sekolah/kampus  | Laptop, desktop, monitor             |
+| Instansi        | Pengadaan perangkat skala besar      |
+
+### **2.3 Business value proposition**
+
+1. Katalog produk komputer terstruktur.
+2. Informasi spesifikasi teknis yang lengkap.
+3. Perbandingan perangkat sebelum pembelian.
+4. Harga retail dan penawaran B2B.
+5. Konsultasi pembelian melalui WhatsApp.
+6. Pembayaran fleksibel.
+7. Pengiriman terintegrasi.
+8. Pengadaan perangkat untuk perusahaan dan institusi.
+
+## **3. Product Catalog Specification**
+
+### **3.1 Katalog ASUS sebagai produk awal**
+
+Katalog ASUS menjadi prioritas pertama, tetapi arsitektur database harus mendukung penambahan merek lain tanpa perubahan besar.
+
+Dokumen Commercial 2026 mengidentifikasi ekosistem laptop, desktop, workstation, All-in-One, AI server, graphics card, mini PC, networking, projector, robotics, dan motherboard.&#x20;
+
+Product Guide Commercial 2026.pdf
+
+
+
+[5 ASUS Laptops with Long Battery Life in Malaysia (2025)](https://images.openai.com/static-rsc-4/P_MN4rSEy4UOsAQr0YErqPFJFVkg153-6FATrLpoGBIWcJZp8WI27FD_TCiCt55r6WcTin_Ew-pwh4k51uhL7LRP4mCRX4r0_QnFbmu5JV2PNfMfhzbj-tPqeLpn1hYkJUjKxmnKIRN1iWwKtnjYgSD0OSpRDRsGpOqTCNWf0iE?purpose=inline)
+
+**Laptop & Chromebook**
+
+Zenbook, Vivobook, ProArt, ROG, TUF Gaming, ExpertBook, Chromebook.
+
+[教育｜商用 台式电脑｜商用 ASUS 中国](https://images.openai.com/static-rsc-4/DrLvVCVW4J8yuqN_1iiIa-YLr7q3TCaGClFiKvLCTlWDhKuA1G2smUGQVPyAUpjPC1Hd-20wqEwMgstnb23TxMbztrG69lmjD_2HIxh24SjfjVehvTlYZ8QboyLrEYCbtkk15PO_kKwgaCGjGKG_mDNX1aLnZLmHlIbk3OY_7b0?purpose=inline)
+
+**Desktop & Computing**
+
+Gaming desktop, ExpertCenter, All-in-One, Mini PC, workstation.
+
+[ASUS ROG Strix OLED XG27AQDMG 27 Zoll Gaming Monitor (1440p glossy WOLED-Panel, 240 Hz, 0,03 ms) – okluge.de](https://images.openai.com/static-rsc-4/ZKF1DMrV9hwMkjG5A8uu090x_bX2YaybdxSd79GKkR09nLz1OzkF4dQj9vOYjgYZmBbS7uxm6buwaltWotKwrzGNoUYTJ2Pp6GTNqyM5j01GzqxV6yrathQdl4Yoh8cyjKV6c-DMA44L0nRBQyLXBi3ddjb6niixhBMbz4K0rFU?purpose=inline)
+
+**Monitors & Display**
+
+ROG, TUF Gaming, ProArt, Eye Care, portable monitor, projector.
+
+[ASUS Updates Motherboards and NVIDIA GeForce RTX 30-Series GPUs for Resizable BAR | News｜ASUS USA](https://images.openai.com/static-rsc-4/2N09t2ZTU-oiG2ics_LcMThwKXrllyFxoNuNVTG-IzsHyos3TdohP4TeVVmatcHdk7PvDUDzaEu2YM_MtEWIP4gKvi2X19jiQ1X32n6VJcOZWa7Fo7gcZY6sps0Z4akaBXst-Xc-6_xrxASe5Jrlrn0tb-Iz0D9odz0nQ4rxBQw?purpose=inline)
+
+**PC Components**
+
+Motherboard, graphics card, commercial motherboard.
+
+[ASUS ExpertWiFi EBM68 x1 - Modem & router - LDLC](https://images.openai.com/static-rsc-4/ptn2tAIEMXCcjk8ghnmvzGnliwMyyoQLRVKGk2bdoEHVv4Zva8bEVdL77x3YrBArUxrmIh8e6tZ8Cs76oNjgrfFCX8D8qleXy99WGy2ZT5kWOnc7Ag428CJ1D-Ae0wP24TjC3iGrSfHA7Q1ESLA2YlK3GWAo8nt3SKZlw-xxW-U?purpose=inline)
+
+**Networking**
+
+WiFi router, mesh, ExpertWiFi, business networking.
+
+[ASUS Keyboard and Mouse Set U2000 (Wired)  | ASUS Store India](https://images.openai.com/static-rsc-4/MrsU1Z-Rz__97xXcgzPQ6PLbCBJSJkutisq1zE_IDUVtTiLwKN-BRRECF4R9DDYVdvC9E5qSEZ9hI04TsIy98A87JhP75Whx1pSPzce5oGD_X8sK5uhiknjlBUOpTt-epriqlhAUyXZpwEAfhi8dN0tPcO-__TmUWQ7LasLFDGU?purpose=inline)
+
+**Accessories**
+
+Mouse, keyboard, charger, backpack, docking station, accessories.
+
+Kategori komersial tambahan:
+
+- AI Server.
+- Robotics.
+- Edge AI Systems.
+- Business Computing Solutions.
+
+ASUS ExpertCenter juga memiliki lini desktop, All-in-One, Mini PC, dan solusi pengelolaan perangkat bisnis. Ini dapat menjadi kategori penting untuk penjualan B2B.&#x20;
+
+Product Guide Commercial 2026.pdf
+
+Product Guide Commercial 2026.pdf
+
+
+
+### **3.2 Product classification**
+
+Setiap produk harus mempunyai empat tingkat klasifikasi:
+
+```
+Brand
+ └── Product Family
+      └── Category
+           └── Product Model
+                └── Variant / Configuration
+```
+
+Contoh:
+
+```
+ASUS
+ └── ROG
+      └── Gaming Laptop
+           └── ROG Zephyrus
+                └── GU405A
+                     ├── Configuration A
+                     └── Configuration B
+```
+
+Model produk dan konfigurasi harus dibedakan. Satu model dapat mempunyai beberapa SKU jika konfigurasi, part number, atau paket penjualannya memang berbeda.
+
+### **3.3 Product attributes**
+
+| Product type  | Technical attributes                                    |
+| ------------- | ------------------------------------------------------- |
+| Laptop        | CPU, GPU, RAM, SSD, display, battery, OS                |
+| Desktop       | CPU, GPU, motherboard, RAM, storage, PSU                |
+| Monitor       | Panel, resolution, refresh rate, response time, ports   |
+| Motherboard   | Socket, chipset, form factor, memory, slots             |
+| Graphics Card | GPU, VRAM, interface, dimensions, power                 |
+| Router        | WiFi standard, bands, speed, ports, security            |
+| Mini PC       | CPU, GPU, RAM, storage, connectivity                    |
+| Projector     | Resolution, brightness, contrast, projection technology |
+
+### **3.4 Product data governance**
+
+Setiap record katalog mempunyai:
+
+- `source_document_id`
+- `source_page`
+- `source_version`
+- `verified_at`
+- `verified_by`
+- `data_status`
+- `price_valid_until` jika tersedia.
+
+Status data:
+
+| Status             | Fungsi                    |
+| ------------------ | ------------------------- |
+| Imported           | Berhasil diimpor          |
+| Needs verification | Menunggu pengecekan       |
+| Verified           | Sudah diperiksa           |
+| Approved           | Disetujui untuk publikasi |
+| Published          | Tampil di toko            |
+| Archived           | Tidak aktif               |
+
+Harga pada katalog produsen tidak otomatis menjadi harga jual Pusat Komputer. Admin harus memasukkan harga jual, modal, dan harga promo melalui pengelolaan harga internal.
+
+## **4. Sitemap Final & Information Architecture**
+
+Sistem memiliki tiga area antarmuka:
+
+1. Public Storefront.
+2. Customer & Business Portal.
+3. Admin Dashboard.
+
+### **4.1 Public storefront sitemap**
+
+**PUSATKOMPUTER.COM**
+
+- **Home** `/`
+- **Shop** `/products`\
+  \- All Products\
+  \- Categories\
+  \- Brands\
+  \- Deals\
+  \- New Arrivals\
+  \- Best Sellers
+- **Laptop** `/category/laptop`\
+  \- Zenbook\
+  \- Vivobook\
+  \- ProArt\
+  \- ROG\
+  \- TUF\
+  \- ExpertBook
+- **Desktop & PC** `/category/desktop`\
+  \- Gaming PC\
+  \- ExpertCenter\
+  \- All-in-One\
+  \- Mini PC\
+  \- Workstation
+- **Components** `/category/components`\
+  \- Graphics Card\
+  \- Motherboard
+- **Monitor** `/category/monitor`\
+  \- Gaming Monitor\
+  \- Professional Monitor\
+  \- Portable Monitor
+- **Networking** `/category/networking`\
+  \- Router\
+  \- Mesh\
+  \- Business Networking
+- **Accessories** `/category/accessories`
+- **Business Solutions** `/business`\
+  \- Company Registration\
+  \- Wholesale Catalog\
+  \- Request Quotation\
+  \- Procurement
+- **Support** `/support`\
+  \- Contact\
+  \- FAQ\
+  \- Warranty\
+  \- Shipping\
+  \- Returns
+- **Content** `/blog`\
+  \- Technology News\
+  \- Product Reviews\
+  \- Buying Guides
+
+### **4.2 Customer portal**
+
+| Page          | Route                    |
+| ------------- | ------------------------ |
+| Login         | `/login`                 |
+| Register      | `/register`              |
+| Profile       | `/account/profile`       |
+| Address       | `/account/addresses`     |
+| Orders        | `/account/orders`        |
+| Order detail  | `/account/orders/[id]`   |
+| Wishlist      | `/account/wishlist`      |
+| Loyalty       | `/account/rewards`       |
+| Reviews       | `/account/reviews`       |
+| Returns       | `/account/returns`       |
+| Notifications | `/account/notifications` |
+
+### **4.3 B2B portal**
+
+| Page                  | Route                       |
+| --------------------- | --------------------------- |
+| Business registration | `/business/register`        |
+| Business dashboard    | `/business/dashboard`       |
+| Company profile       | `/business/profile`         |
+| Company users         | `/business/users`           |
+| Catalog               | `/business/catalog`         |
+| Bulk order            | `/business/bulk-order`      |
+| Quotations            | `/business/quotations`      |
+| Quotation detail      | `/business/quotations/[id]` |
+| Purchase orders       | `/business/purchase-orders` |
+| Invoices              | `/business/invoices`        |
+| Order history         | `/business/orders`          |
+
+### **4.4 Admin dashboard sitemap**
+
+**ADMIN CONTROL CENTER**
+
+**Dashboard**
+
+Overview, revenue, analytics, alerts
+
+**Catalog**
+
+Products, variants, categories, brands, attributes, imports
+
+**Inventory**
+
+Stock, warehouses, stock movement, adjustments
+
+**Sales**
+
+Orders, fulfillment, returns, refunds
+
+**Customers**
+
+B2C customers, company accounts, customer groups
+
+**B2B Commerce**
+
+Quotation, wholesale pricing, PO, invoices, approvals
+
+**Marketing**
+
+Coupons, promotions, loyalty, campaigns
+
+**Storefront CMS**
+
+Page builder, banners, pages, navigation, blog
+
+**AI Commerce**
+
+AI assistant, recommendations, content generation
+
+**Communication**
+
+WhatsApp, email, notification templates
+
+**Payment**
+
+Gateway, manual transfer, transactions
+
+**Shipping**
+
+Aggregator, courier settings, tracking
+
+**Channel Integration**
+
+Marketplace, POS, external channel synchronization
+
+**Reports**
+
+Sales, products, customers, inventory, B2B
+
+**System**
+
+Users, roles, permissions, API, security, audit logs
+
+## **5. Core User Journey & Business Workflow**
+
+### **5.1 B2C shopping journey**
+
+\#chatgpt-mermaid-\_r_oa\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_oa\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_oa\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_oa\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_oa\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oa\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_oa\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_oa\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_oa\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_oa\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_oa\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_oa\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oa\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oa\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_oa\_ p{margin:0;}#chatgpt-mermaid-\_r_oa\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oa\_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oa\_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oa\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_oa\_ .label text,#chatgpt-mermaid-\_r_oa\_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oa\_ .node rect,#chatgpt-mermaid-\_r_oa\_ .node circle,#chatgpt-mermaid-\_r_oa\_ .node ellipse,#chatgpt-mermaid-\_r_oa\_ .node polygon,#chatgpt-mermaid-\_r_oa\_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_oa\_ .rough-node .label text,#chatgpt-mermaid-\_r_oa\_ .node .label text,#chatgpt-mermaid-\_r_oa\_ .image-shape .label,#chatgpt-mermaid-\_r_oa\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_oa\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_oa\_ .rough-node .label,#chatgpt-mermaid-\_r_oa\_ .node .label,#chatgpt-mermaid-\_r_oa\_ .image-shape .label,#chatgpt-mermaid-\_r_oa\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_oa\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_oa\_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oa\_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oa\_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-\_r_oa\_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-\_r_oa\_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_oa\_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_oa\_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_oa\_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-\_r_oa\_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-\_r_oa\_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oa\_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oa\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_oa\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_oa\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_oa\_ .icon-shape,#chatgpt-mermaid-\_r_oa\_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_oa\_ .icon-shape p,#chatgpt-mermaid-\_r_oa\_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-\_r_oa\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_oa\_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_oa\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_oa\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_oa\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_oa\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_oa\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_oa\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_oa\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oa\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_oa\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_oa\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_oa\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oa\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_oa\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_oa\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oa\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_oa\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_oa\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oa\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_oa\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_oa\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_oa\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_oa\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_oa\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_oa\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-\_r_oa\_ .node rect,#chatgpt-mermaid-\_r_oa\_ .node circle,#chatgpt-mermaid-\_r_oa\_ .node ellipse,#chatgpt-mermaid-\_r_oa\_ .node polygon,#chatgpt-mermaid-\_r_oa\_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_oa\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_oa\_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_oa\_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_oa\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_oa\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Visit HomepageBrowse / Search ProductProduct DetailCompare / WishlistAdd to CartCheckoutChoose ShippingChoose PaymentPayment MethodPayment ProviderUpload Transfer ProofVerify PaymentOrder ProcessingShippingCompletedGatewayManual
+
+**Business rules:**
+
+- Guest boleh menjelajah dan memasukkan produk ke cart.
+- Login diwajibkan sebelum menyelesaikan checkout.
+- Harga dan ketersediaan stok diperiksa kembali pada server.
+- Diskon dihitung oleh backend.
+- Biaya pengiriman diambil dari aggregator.
+- Pesanan manual transfer memiliki status menunggu verifikasi.
+- Pesanan gateway hanya dianggap dibayar setelah webhook tervalidasi.
+- Order tidak boleh diproses dua kali akibat webhook berulang.
+
+### **5.2 B2B procurement journey**
+
+\#chatgpt-mermaid-\_r_ob\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_ob\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_ob\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_ob\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_ob\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_ob\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_ob\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_ob\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_ob\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_ob\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_ob\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_ob\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_ob\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_ob\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_ob\_ p{margin:0;}#chatgpt-mermaid-\_r_ob\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_ob\_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_ob\_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_ob\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_ob\_ .label text,#chatgpt-mermaid-\_r_ob\_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_ob\_ .node rect,#chatgpt-mermaid-\_r_ob\_ .node circle,#chatgpt-mermaid-\_r_ob\_ .node ellipse,#chatgpt-mermaid-\_r_ob\_ .node polygon,#chatgpt-mermaid-\_r_ob\_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_ob\_ .rough-node .label text,#chatgpt-mermaid-\_r_ob\_ .node .label text,#chatgpt-mermaid-\_r_ob\_ .image-shape .label,#chatgpt-mermaid-\_r_ob\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_ob\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_ob\_ .rough-node .label,#chatgpt-mermaid-\_r_ob\_ .node .label,#chatgpt-mermaid-\_r_ob\_ .image-shape .label,#chatgpt-mermaid-\_r_ob\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_ob\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_ob\_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_ob\_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_ob\_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-\_r_ob\_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-\_r_ob\_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_ob\_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_ob\_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_ob\_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-\_r_ob\_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-\_r_ob\_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_ob\_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_ob\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_ob\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_ob\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_ob\_ .icon-shape,#chatgpt-mermaid-\_r_ob\_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_ob\_ .icon-shape p,#chatgpt-mermaid-\_r_ob\_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-\_r_ob\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_ob\_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_ob\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_ob\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_ob\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_ob\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_ob\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_ob\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_ob\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ob\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_ob\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_ob\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_ob\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ob\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_ob\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_ob\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ob\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_ob\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_ob\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ob\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_ob\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ob\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_ob\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_ob\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_ob\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_ob\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-\_r_ob\_ .node rect,#chatgpt-mermaid-\_r_ob\_ .node circle,#chatgpt-mermaid-\_r_ob\_ .node ellipse,#chatgpt-mermaid-\_r_ob\_ .node polygon,#chatgpt-mermaid-\_r_ob\_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_ob\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_ob\_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_ob\_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_ob\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_ob\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Register CompanyAdmin VerificationBusiness Account ApprovedBrowse Business CatalogRequest QuotationSales ReviewPrice NegotiationQuotation ApprovedCustomer AcceptsPurchase OrderPayment / Credit TermsFulfillmentDelivery Completed
+
+Business rules:
+
+- Harga khusus B2B tidak boleh terlihat oleh customer umum.
+- Quotation mempunyai masa berlaku.
+- Perubahan harga setelah quotation dibuat harus tercatat.
+- Customer dapat menerima atau menolak quotation.
+- Purchase order mempunyai nomor unik.
+- Approval perusahaan mengikuti permission pengguna perusahaan.
+- Pembayaran tempo hanya tersedia jika disetujui dan dikonfigurasi admin.
+- Setiap quotation terhubung dengan customer dan company account.
+
+### **5.3 Quotation workflow**
+
+Status quotation:
+
+`Draft → Submitted → Under Review → Negotiation → Sent → Accepted / Rejected / Expired`
+
+Setelah diterima, quotation dapat dikonversi menjadi sales order atau purchase-order workflow sesuai kebijakan transaksi.
+
+## **6. Detailed Feature Specification**
+
+Berikut pembagian fitur menjadi modul pengembangan.
+
+### **6.1 Product & Catalog Management**
+
+P0 — Essential
+
+| Feature            | Functional requirement               |
+| ------------------ | ------------------------------------ |
+| Product CRUD       | Create, read, update, delete/archive |
+| Variants           | Konfigurasi SKU                      |
+| Attributes         | Spesifikasi dinamis                  |
+| Brands             | Brand management                     |
+| Categories         | Hierarchical category                |
+| Images             | Multiple product images              |
+| Bulk import        | CSV/XLSX                             |
+| Product source     | PDF provenance                       |
+| Pricing            | Retail dan B2B pricing               |
+| Stock              | Real-time availability               |
+| Product status     | Draft/verified/published             |
+| Product search     | Keyword dan filter                   |
+| Product comparison | Side-by-side specs                   |
+
+### **6.2 Commerce & Checkout**
+
+P0 — Essential
+
+- Shopping cart.
+- Cart persistence.
+- Guest browsing.
+- Customer checkout.
+- Coupon validation.
+- Shipping calculation.
+- Payment selection.
+- Order creation.
+- Invoice generation.
+- Payment verification.
+- Order tracking.
+- Cancellation.
+- Return and refund.
+
+### **6.3 Payment Management**
+
+Dua mekanisme pembayaran harus tersedia secara bersamaan.
+
+**A. Online Payment**
+
+Automated
+
+- Virtual Account.
+- QRIS.
+- E-Wallet.
+- Credit/debit card.
+- Provider callback/webhook.
+- Automatic payment verification.
+
+**B. Manual Bank Transfer**
+
+Admin verified
+
+- Display bank account.
+- Transfer instruction.
+- Upload proof of payment.
+- Admin verification.
+- Approve or reject.
+- Payment history.
+
+Setiap pembayaran harus memiliki payment reference, nominal, status, metode, waktu transaksi, dan audit trail.
+
+### **6.4 Shipping Aggregator**
+
+Fitur:
+
+- Courier service selection.
+- Shipping rate calculation.
+- Origin and destination.
+- Package weight.
+- Delivery service.
+- Estimated delivery.
+- Shipping label.
+- Tracking number.
+- Tracking webhook.
+- Shipping status.
+- Failed delivery handling.
+
+Provider belum dipilih. Sistem menggunakan adapter pattern agar penyedia aggregator bisa diganti tanpa mengubah keseluruhan business logic.
+
+### **6.5 WhatsApp Shopping Assistant**
+
+[WhatsApp Chatbot: Benefits and Limitations | BotPenguin](https://images.openai.com/static-rsc-4/OKqdbkiJY617sf3f33eUokQlhN4EoLbjaoxnkVt14wFNfUmx8HcBXp6lH9TeIJ0X0kDPSU2vCebfaRKuXFW49tuEj26zeh-O-PZgytQi3d6tny0YJGLYpmkuFeXStKQm3WOjnIK_kl5RWq-GCBWrW7HLGkJCeHCrT3bW64Tt_o8?purpose=inline)
+
+[botpenguin.com](https://botpenguin.com/glossary/whatsapp-chatbot?utm_source=chatgpt.com)
+
+Fitur:
+
+- WhatsApp floating button.
+- Product inquiry.
+- Product recommendation.
+- Cart inquiry.
+- Order status inquiry.
+- B2B sales inquiry.
+- Quotation follow-up.
+- Customer service routing.
+- WhatsApp message templates.
+
+Pembagian komunikasi:
+
+| Kondisi         | Perilaku                                                |
+| --------------- | ------------------------------------------------------- |
+| General inquiry | Open WhatsApp                                           |
+| Product inquiry | Pesan dengan nama/model produk                          |
+| Cart inquiry    | Ringkasan item dan total                                |
+| B2B inquiry     | Arahkan ke sales B2B                                    |
+| Order inquiry   | Customer authentication sebelum membuka detail sensitif |
+
+Jika menggunakan WhatsApp Business Platform API, pengiriman pesan otomatis harus mematuhi aturan template, persetujuan pengguna, dan kebijakan Meta.
+
+### **6.6 AI Commerce Assistant**
+
+AI menjadi lapisan bantuan untuk pelanggan dan admin.
+
+**Pusat Komputer AI Assistant**
+
+CUSTOMER
+
+Laptop ASUS untuk desain grafis dengan budget Rp15 juta apa?
+
+**AI ASSISTANT**
+
+Saya dapat membantu memilih laptop berdasarkan budget, RAM, GPU, layar, dan kebutuhan aplikasi desain. Saya akan menggunakan katalog produk Pusat Komputer yang sudah diverifikasi untuk memberikan rekomendasi.
+
+Contoh ilustrasi percakapan, bukan hasil rekomendasi produk aktual.
+
+**Customer AI:**
+
+- Product finder.
+- Budget recommendation.
+- Product comparison.
+- Specification explanation.
+- Buying guide.
+- FAQ assistant.
+- Related product suggestions.
+
+**Admin AI:**
+
+- Product description generation.
+- SEO metadata generation.
+- Specification normalization assistance.
+- Sales insight.
+- Customer inquiry summarization.
+- Product catalog enrichment suggestions.
+
+**AI safety rules:**
+
+- Hanya menggunakan verified catalog sebagai sumber fakta produk.
+- Tidak boleh mengarang harga dan stok.
+- Menyebutkan jika data tidak tersedia.
+- Tidak boleh melakukan pembayaran atau refund tanpa otorisasi.
+- Tidak boleh mengakses informasi customer lain.
+- Semua rekomendasi harus dapat ditelusuri ke sumber katalog.
+
+### **6.7 Product Comparison**
+
+Fitur:
+
+- Add to compare.
+- Remove from compare.
+- Compare up to 4 products.
+- Dynamic specification comparison.
+- Highlight differences.
+- Same-category comparison.
+- Share comparison URL.
+
+Contoh atribut perbandingan laptop:
+
+| Spesifikasi | Laptop A       | Laptop B       |
+| ----------- | -------------- | -------------- |
+| Processor   | Sesuai katalog | Sesuai katalog |
+| GPU         | Sesuai katalog | Sesuai katalog |
+| RAM         | Sesuai katalog | Sesuai katalog |
+| Storage     | Sesuai katalog | Sesuai katalog |
+| Display     | Sesuai katalog | Sesuai katalog |
+| Price       | Harga toko     | Harga toko     |
+
+Jangan menampilkan atribut yang tidak relevan dengan kategori produk.
+
+### **6.8 Loyalty & Membership**
+
+Program loyalty dirancang untuk mendorong repeat purchase.
+
+Fitur:
+
+- Customer membership.
+- Point earning.
+- Point redemption.
+- Loyalty transaction history.
+- Tier membership.
+- Promotional rewards.
+- Expiry management.
+- Admin point adjustment.
+- Fraud prevention.
+
+Contoh konfigurasi awal yang dapat disesuaikan admin:
+
+| Tier     | Kriteria               | Benefit            |
+| -------- | ---------------------- | ------------------ |
+| Member   | Registrasi             | Basic points       |
+| Silver   | Threshold pembelian    | Bonus points       |
+| Gold     | Threshold lebih tinggi | Exclusive rewards  |
+| Platinum | Premium threshold      | Special privileges |
+
+Nilai nominal poin, threshold, dan masa berlaku belum ditetapkan. Semuanya harus configurable.
+
+### **6.9 Visual Page Builder**
+
+[Edit BigCommerce Banners Without Code — Introducing the Visual Editor - PapaThemes](https://images.openai.com/static-rsc-4/rFa0dsmILzlZmdjPQkb9rQF5g5E0oUkvdX1WzT3X04FiIWHv20MHdupWCe8HiM42bXJUKqndfNF7ujbdRUerSR9U0W2WFdE_VfD16Nhbt4Db62DpxVkHZ56nEENSnmx6b3CrHiiqvwDz-QuZEYlA2EI_5jkQ3fEB2LylpriT8pI?purpose=inline)
+
+[papathemes.com](https://papathemes.com/blog/ai-html-widget-visual-editor/?utm_source=chatgpt.com)
+
+Admin dapat membangun landing page tanpa menulis kode.
+
+**Page Builder components:**
+
+| Component        | Fungsi              |
+| ---------------- | ------------------- |
+| Hero             | Promotional hero    |
+| Banner           | Campaign banner     |
+| Text             | Rich text content   |
+| Image            | Image section       |
+| Product Grid     | Product listing     |
+| Product Carousel | Featured products   |
+| Category Grid    | Category navigation |
+| Brand Showcase   | Brand listing       |
+| Countdown        | Flash sale timer    |
+| Video            | Video content       |
+| CTA              | Conversion button   |
+| Newsletter       | Email capture       |
+| Custom HTML      | Restricted embed    |
+
+**Editor functionality:**
+
+- Drag and drop.
+- Section ordering.
+- Desktop preview.
+- Tablet preview.
+- Mobile preview.
+- Reusable blocks.
+- Draft and publish.
+- Revision history.
+- Scheduled publishing.
+- Template library.
+
+Jangan memberikan akses JavaScript arbitrer kepada admin melalui page builder. Gunakan komponen yang telah disediakan dan sanitasi konten.
+
+### **6.10 Marketplace Integration**
+
+Penting: marketplace di sini berarti integrasi kanal penjualan eksternal, bukan membuka toko multi-vendor.
+
+**PUSAT KOMPUTER**
+
+Central product, inventory & order management
+
+**Shopee**
+
+**Tokopedia**
+
+**TikTok Shop**
+
+**Other Channels**
+
+Fitur:
+
+- Product mapping.
+- SKU mapping.
+- Price synchronization.
+- Inventory synchronization.
+- Order import.
+- Fulfillment synchronization.
+- Channel sales reports.
+- Sync error monitoring.
+- Manual sync.
+- Integration credentials management.
+
+Semua integrasi mengikuti ketersediaan API dan otorisasi resmi masing-masing platform.
+
+### **6.11 POS Integration**
+
+POS menjadi kanal transaksi offline yang terhubung ke inventory dan order pusat.
+
+Fitur:
+
+- Cashier interface.
+- Product search.
+- Barcode scanner readiness.
+- Cart management.
+- Cash payment.
+- Bank transfer.
+- QRIS integration readiness.
+- Receipt printing.
+- Shift management.
+- Cash drawer reconciliation.
+- Offline transaction queue readiness.
+- Stock synchronization.
+
+POS harus menggunakan centralized inventory service agar transaksi online dan offline tidak menjual stok yang sama secara berlebihan.
+
+## **7. UI/UX Design System**
+
+### **7.1 Brand visual identity**
+
+# **PUSAT**
+
+# **KOMPUTER.**
+
+YOUR TECHNOLOGY. YOUR PRODUCTIVITY.
+
+Black
+
+\#111111
+
+White
+
+\#FFFFFF
+
+Orange
+
+\#FF6B00
+
+### **7.2 Typography**
+
+Font utama: **Host Grotesk**.
+
+| Element         | Size    | Weight |
+| --------------- | ------- | ------ |
+| Display heading | 48–64px | 700    |
+| H1              | 40px    | 700    |
+| H2              | 32px    | 700    |
+| H3              | 24px    | 600    |
+| H4              | 20px    | 600    |
+| Body large      | 18px    | 400    |
+| Body            | 16px    | 400    |
+| Small           | 14px    | 400    |
+| Caption         | 12px    | 400    |
+| Button          | 14–16px | 600    |
+
+Gunakan font lokal yang telah memiliki lisensi penggunaan atau sumber font resmi.
+
+### **7.3 UI design principles**
+
+- Desktop-first composition dengan mobile-first behavior.
+- White background untuk shopping experience.
+- Black header dan footer sebagai identitas.
+- Orange CTA untuk conversion.
+- Product photography sebagai fokus utama.
+- Technical specifications dengan struktur tabel.
+- Grid konsisten.
+- Clean typography.
+- Minimal visual noise.
+- Strong visual hierarchy.
+- Accessibility dan keyboard navigation.
+
+### **7.4 Design tokens**
+
+```
+:root {
+  --color-primary: #111111;
+  --color-secondary: #333333;
+  --color-accent: #FF6B00;
+
+  --color-background: #FFFFFF;
+  --color-surface: #F5F5F5;
+  --color-border: #E5E5E5;
+
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+
+  --font-primary: "Host Grotesk";
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+```
+
+## **8. High-Fidelity UI/UX Blueprint — Storefront**
+
+Berikut rancangan komposisi visual setiap halaman utama.
+
+### **8.1 Homepage**
+
+[Retail Edit - Premium Launch – retainxcel](https://images.openai.com/static-rsc-4/AYxJmiPXm5s-emgcigYCpiv_yPyX9m2nyS1wYNx19ZFfNcbVs89NzZ7ykcM7mNpzX_vWUzyHQQDGZl2rQkWi_MV4dw6HhJDBEO_hyQ5NT3RXI1fyzDNO0xDqbYh7oAKc-a9q4PqKWylgoWLOLsbd-rPINvNL0239CfrTP1lD87s?purpose=inline)
+
+[retainxcel.com](https://retainxcel.com/products/retail-edit-premium-launch?utm_source=chatgpt.com)
+
+**Layout structure:**
+
+| Section            | UI elements                            |
+| ------------------ | -------------------------------------- |
+| Announcement bar   | Promo, free shipping, business inquiry |
+| Main header        | Logo, search, account, wishlist, cart  |
+| Navigation         | Mega menu categories                   |
+| Hero               | Large promotional campaign             |
+| Category shortcuts | Icon/image category grid               |
+| Flash sale         | Countdown and product cards            |
+| Best sellers       | Product carousel                       |
+| Featured gaming    | ROG / TUF products                     |
+| Productivity       | Zenbook / Vivobook                     |
+| Business solutions | ExpertCenter / ExpertBook              |
+| Brand showcase     | ASUS product families                  |
+| Buying guide       | Educational content                    |
+| B2B CTA            | Corporate procurement                  |
+| Newsletter         | Email subscription                     |
+| Footer             | Navigation, policies, contact          |
+
+### **8.2 Mega menu**
+
+[Case Study | Scalable E-commerce Platform for Long-Term Growth & High Performance | Evinent](https://images.openai.com/static-rsc-4/uJI4-ActYhuKxiQCdHGW-owHcmRA5XYo8esNUg8yN6MJni-mFG_tpZ1VDEi7uhXZVyyAQ9Aigmjvv6CP-Xt9nsdktPRvh360mxAr-KVDyXXZAHgOiENRPWNlwNRzlMuDvcuoktwSaYlsBu4ryfwwsuWlks1Xm68ITQw7-3mo7WI?purpose=inline)
+
+[evinent.com](https://evinent.com/portfolio/scalable-ecommerce-platform?utm_source=chatgpt.com)
+
+Mega menu menampilkan:
+
+- Category title.
+- Subcategory list.
+- Featured products.
+- Promotional banner.
+- Category images.
+- View all products CTA.
+
+Menu harus mendukung hover dan click pada desktop serta accordion pada mobile.
+
+### **8.3 Product listing page**
+
+[\[LCD Monitor\] Pengantar fungsi Touch screen | Dukungan Resmi | ASUS Indonesia](https://images.openai.com/static-rsc-4/xeZcJke7x8Vk5P6NsJ5EwGjUyPyXyJ-Mb375T9inXWXEHpEAEAwfL6x-BQ9LqY8qzjQ16N-asxFN2nzI9Or3EeGtzWPvBBKBTAXH4DzbrM2MUvsPil_t-baYl5MwJgKIUtE_4xTnQify9K-3HUJ45V5g3GUlDOksOlIaBzFP_OY?purpose=inline)
+
+[asus.com](https://www.asus.com/id/support/faq/1047313/?utm_source=chatgpt.com)
+
+**Layout:**
+
+- Breadcrumb.
+- Category header.
+- Category description.
+- Filter sidebar.
+- Product grid.
+- Sorting.
+- Pagination.
+- Compare toolbar.
+
+**Product card anatomy:**
+
+PROMO
+
+[ASUS Zenbook S14 UX5406AA UX5406AA-T3U9321GRS \[�A���g�����O���\[\] ���i��r - ���i.com](https://images.openai.com/static-rsc-4/dqofwwgLJ61J2x6lg7CR9UFRJ6Fzq12c3ivFxskst4vZgESpX6TLBq6WHYVoq6uHCWFcGGlCdEkOtij2wukm9httfdYalSp1SHIK2X7XZ5OKI9a4g86QOqRII6nI1QKkhONziFcuMouJooBCIkjqQg90W6Z6qoZsOpxJpT1YN14?purpose=inline)
+
+[kakaku.com](https://kakaku.com/item/K0001770911/?utm_source=chatgpt.com)
+
+ASUS · ZENBOOK
+
+**ASUS Zenbook Laptop**
+
+# **Rp XX.XXX.XXX**
+
+Product specification summary
+
+**Add to Cart**
+
+Illustrative component. Price and product data are not actual inventory records.
+
+### **8.4 Product detail page**
+
+[32 GB RAM, 1 TB SSD, 2.8k-OLED, Ryzen AI 9: Asus Multimedia-Notebook im Angebot - Notebookcheck News](https://images.openai.com/static-rsc-4/nNQn7BdB19Hi2dcnEN3ZXGEZtT99EM9uCt3KqcS1552eTnRwOKxzwYq6vPGqAuhN1vlgiwy36WUD3_9MEXTbccQyIzFmkBdmdBHtXES0el-WroyOqSldhCElU5ZfkQeUZicZYFn9Fbki7oim90CXTmeIsr-ZWc4ns4UpVYRyUp4?purpose=inline)
+
+[notebookcheck.com](https://www.notebookcheck.com/32-GB-RAM-1-TB-SSD-2-8k-OLED-Ryzen-AI-9-Asus-Multimedia-Notebook-im-Angebot.1406565.0.html?utm_source=chatgpt.com)
+
+**Layout:**
+
+Left column:
+
+- Image gallery.
+- Thumbnail navigation.
+- Zoom.
+- Product video.
+- Product badges.
+
+Right column:
+
+- Brand.
+- Product name.
+- Model.
+- SKU.
+- Rating.
+- Price.
+- Discount.
+- Variant selector.
+- Stock availability.
+- Quantity.
+- Add to Cart.
+- Buy Now.
+- WhatsApp Inquiry.
+- Shipping estimate.
+
+Below:
+
+- Product description.
+- Specifications.
+- Reviews.
+- FAQ.
+- Related products.
+- Compare alternatives.
+
+### **8.5 Product comparison page**
+
+[Product comparison UX – Designer Feed](https://images.openai.com/static-rsc-4/4Fyw-6pucrDlka9D21_WFd8ifQYQ1f3RS62wMhCPx_bpKm5uFiWPlSszV5SYlsci_pZIQduINHjg-_heK1jVm26-v7D969hNcQAjFvr_0X_uQLp3YXNoNVXhm7lJz9yA5ZabP4I8IquS83uB5nGCcf5BZPfKJHkOq7bPVbKn1FQ?purpose=inline)
+
+[designerfeed.org](https://designerfeed.org/product-comparison-ux/?utm_source=chatgpt.com)
+
+Tampilan:
+
+- Product image.
+- Product title.
+- Price.
+- Remove product.
+- Highlight differences.
+- Technical specification rows.
+- Add to cart.
+
+Mobile menggunakan horizontal scroll dengan sticky specification labels.
+
+### **8.6 Cart page**
+
+[Ecommerce Cart page web UI design :: Behance](https://images.openai.com/static-rsc-4/m7dQ9mjCJHLs7-Dvd6AcN_4g5OPaCJFf7BpxeXj9OJd5t8pCglNA7NMaXdyMB7wEsOmQHAvHkhV7WGcKygiU1HpNo4AZ5MgJabE_ptubzLx1YdI9f5a4kkiNkNriWz7HqaTTNlvRuqFTZaFW6mkg2Y1Dn041-NMRrfY7XNAe8Eo?purpose=inline)
+
+[behance.net](https://www.behance.net/gallery/167985405/Ecommerce-Cart-page-web-UI-design?utm_source=chatgpt.com)
+
+Komponen:
+
+- Product thumbnail.
+- Product name.
+- SKU.
+- Price.
+- Quantity.
+- Remove item.
+- Coupon.
+- Subtotal.
+- Estimated shipping.
+- Order total.
+- Continue shopping.
+- Checkout.
+
+### **8.7 Checkout page**
+
+[E-commerce Checkout Experience UI by Zainstudio on Muzli](https://images.openai.com/static-rsc-4/CxWF7G9heAgHzLaLfE3RJ5EBGX-sUVrsZpiUlKEGPMvQW2dNynUv-WrDUjPcER-a9z39YnCZmykXYhot8jPRHjwqdCQ2l2zOfFFeky_P-mSgYMw_R99EA4Sq6DzjxDueiydgebai586w1V5BuE2MgpnQZW-DWJVS2MqjgfPs7mg?purpose=inline)
+
+[me.muz.li](https://me.muz.li/zainstudio/e-commerce-checkout-experience-ui-does-this-checkout-flow-feel-simple-and-frictionless-visit-us?utm_source=chatgpt.com)
+
+Struktur:
+
+1. Customer information.
+2. Shipping address.
+3. Shipping method.
+4. Payment method.
+5. Order summary.
+6. Confirm order.
+
+Hindari meminta informasi yang sama berulang kali. Gunakan saved addresses bagi customer yang login.
+
+### **8.8 Customer dashboard**
+
+[Lumiere Skin –  Cosmetics HTML Template | Codester](https://images.openai.com/static-rsc-4/DZr9J__GFOXrY8UQDVbo5bLmLs_juI7rAE6_KGxu74mvfmIi4NLKVgPaowy8-WTTjsFirdHqUidRaoXKMccrqgijb83p62HciVjXiauclyXQQF885e3PHiYnx_fA_9zYU8D17Qcix1zP9dwXKGcBiHfi4dkvIhI2sfYo-DPyNGU?purpose=inline)
+
+[codester.com](https://www.codester.com/items/63023/lumiere-skin-cosmetics-html-template?utm_source=chatgpt.com)
+
+Menu:
+
+- Overview.
+- Profile.
+- Orders.
+- Addresses.
+- Wishlist.
+- Loyalty.
+- Reviews.
+- Returns.
+- Notifications.
+
+### **8.9 B2B landing page**
+
+[5 Best Vendors for Buying and Renting Laptops for Remote Work](https://images.openai.com/static-rsc-4/IF6hG67WfiHiSZl7KzOKqnN8O9LcCb_jivunpgHF2q62oduA8t4rMIVz412KmO_Cv1RTxpFZW2wz-pGgpR2WgK1xUJbQt68ajvHN_PsP2YkDb_lhAH5cPzigdVdGPgYuSYbSIqb5Ph68w3RFhMNnSe06F4lfE3YvvCmQWcsfqtA?purpose=inline)
+
+[goworkwize.com](https://www.goworkwize.com/blog/best-vendors-for-buying-and-renting-remote-laptops?utm_source=chatgpt.com)
+
+Hero copy:
+
+**Your Trusted Technology Procurement Partner.**
+
+Solusi pengadaan laptop, desktop, monitor, dan perangkat IT untuk perusahaan, institusi pendidikan, serta organisasi.
+
+CTA:
+
+- Request a Quotation.
+- Talk to Sales.
+- Explore Business Products.
+
+Section:
+
+- Business benefits.
+- Product portfolio.
+- Procurement process.
+- Corporate pricing.
+- Client inquiry.
+- FAQ.
+- Contact sales.
+
+### **8.10 B2B quotation page**
+
+[홈페이지제작업체 프리코 - 반응형홈페이지,쇼핑몰,기업홈페이지제작](https://images.openai.com/static-rsc-4/8sRRe3UMegacO6kmxZvK5JYhbaAB71-Vh_R2ZW-ChNFjdUZD2n5_C4YQCUlLabTS7Z_4Wuc7_n7_xuSrPPMcZzsEFuUVipBQEn6hP4-gn3gdkphzZ9qaYPKAmSfZlcrgy-s2ME2ZFhHpvOaQliSeRUygK8xB9wcRGf0xevBOjjk?purpose=inline)
+
+[frico.kr](https://frico.kr/auto-quote?utm_source=chatgpt.com)
+
+Komponen:
+
+- Company information.
+- Contact person.
+- Product selection.
+- Model/SKU.
+- Quantity.
+- Target budget.
+- Delivery location.
+- Notes.
+- File attachment.
+- Submit request.
+
+## **9. High-Fidelity UI/UX Blueprint — Admin Dashboard**
+
+Admin dashboard menggunakan visual identity yang sama, tetapi lebih berorientasi pada produktivitas operasional.
+
+### **9.1 Admin layout**
+
+[Modern Admin Dashboard UI by Sujon Hossain for Oripio on Dribbble](https://images.openai.com/static-rsc-4/_P15zXXAbxhlkXDfH9WOcbAxYpymDmQrATovR__W6i7rqO5Hq73I_E238nHgn2TXZq2AaXayN_KYzpVAcDPuUH6D8TOv_shF-1txZBK2-JfkYwh58LufFBLMb9lm1T3eQSJ2m0_1gTLA6tXfiItr5RWZgu2neLkpxCsX5DhBmHM?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/26258286-Modern-Admin-Dashboard-UI?utm_source=chatgpt.com)
+
+**Layout anatomy:**
+
+| Area         | Komponen                       |
+| ------------ | ------------------------------ |
+| Sidebar      | Navigation modules             |
+| Topbar       | Search, notifications, profile |
+| Page header  | Title, breadcrumb, action      |
+| Main content | Dashboard widgets              |
+| Right drawer | Detail dan quick actions       |
+| Footer       | Version dan system status      |
+
+### **9.2 Dashboard overview**
+
+[Modern Admin Dashboard UI by Sujon Hossain for Oripio on Dribbble](https://images.openai.com/static-rsc-4/F1LrEPk3xWsZtJizjsXUyH8bG6nUeumhB1Bn0M8mz7jBHlHyveSJ0ponLYhfFAkq2hbBEaqq-1M9sTb0Eo9mp1fsYsjwikSsbniHEzeHF1ALHtyj-0ZIeiTFxGstPJ2tKhh41XbL6pxfXvCVLgnDzIfypHiHmeb84xiMiI0aa3M?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/26258286-Modern-Admin-Dashboard-UI?utm_source=chatgpt.com)
+
+Dashboard widgets:
+
+- Total sales.
+- Net revenue.
+- Orders.
+- Average order value.
+- Total customers.
+- B2B quotation requests.
+- Pending payments.
+- Low-stock alerts.
+- Best-selling products.
+- Revenue chart.
+- Sales by category.
+- Recent orders.
+
+Filter periode:
+
+- Today.
+- Yesterday.
+- Last 7 days.
+- Last 30 days.
+- This month.
+- Custom date range.
+
+### **9.3 Product management interface**
+
+[E-commerce Product Management Dashboard UI by uxui.raha on Dribbble](https://images.openai.com/static-rsc-4/uovbNLrgtUkx9rp8lga7F77uGVUUISRwU9VbAtItfrzBd_I8CtAGwR8jk7akR1P0cqv9rcBOXjVu3Zy-GeTf_eczVFuhBcUeVsUtYGx430fR6hJyM_3YsvqtaY02JU3_IzhLsC4A9YauuFVEghNp28eU-yovytK_nt6zQGwl_hc?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/27091021-E-commerce-Product-Management-Dashboard-UI?utm_source=chatgpt.com)
+
+Fitur:
+
+- Product table.
+- Thumbnail.
+- Product name.
+- SKU.
+- Category.
+- Brand.
+- Price.
+- Stock.
+- Status.
+- Bulk actions.
+- Search.
+- Filters.
+- Export.
+- Import.
+
+Product editor memiliki tab:
+
+1. General Information.
+2. Product Images.
+3. Pricing.
+4. Variants.
+5. Specifications.
+6. Inventory.
+7. Shipping.
+8. SEO.
+9. Source & Verification.
+10. Publishing.
+
+### **9.4 Product import interface**
+
+[Portaim - Validate, fix, and import supplier product data from CSV/XLSX | Shopify App Store](https://images.openai.com/static-rsc-4/KBZwCPA9sBpIqewG4vy14nAm9VnMEmJE0Cru5mZrDNn4_NeTK7lg1rZL55SCsB02ocKCXToXRjJgvKrmEOIuUboIF4rLFKwRHRZ7ekrQ1215yMYRkUCz9EhWbNHM0m7yfXdl_YqGCLiFXzN1q2XawT0I8G8IvvaWxGinW0ijQJ8?purpose=inline)
+
+[apps.shopify.com](https://apps.shopify.com/portaim?utm_source=chatgpt.com)
+
+Import workflow:
+
+1. Upload file.
+2. Detect columns.
+3. Map product fields.
+4. Validate data.
+5. Preview records.
+6. Detect duplicate SKU/model.
+7. Import.
+8. Review errors.
+9. Submit for approval.
+
+Import PDF tidak boleh dianggap sebagai pengganti verifikasi data. Ekstraksi PDF menghasilkan draft katalog yang perlu diperiksa.
+
+### **9.5 Order management interface**
+
+[Order Dashboard designs, themes, templates and downloadable graphic elements on Dribbble](https://images.openai.com/static-rsc-4/LeOQxrAMLz8c-T9FDVEEaBwSK7Ab-CE78Lkk23jYk1SFB8UG4497KxT4cutCeKpzRsyi-nGBkxQiViRvgcrMxTqsXyxrse4EpsDZMDMUaPmis9X0Tv4O_Wy9y5VOc-mZezbZ7Cmm1v2qQrRkGY1rVuUDz7KNDUm4oCyNvKEUVkU?purpose=inline)
+
+[dribbble.com](https://dribbble.com/tags/order-dashboard?utm_source=chatgpt.com)
+
+Order detail:
+
+- Order number.
+- Customer.
+- Items.
+- Pricing.
+- Shipping.
+- Payment.
+- Fulfillment.
+- Status timeline.
+- Internal notes.
+- Audit history.
+
+### **9.6 B2B quotation management**
+
+[CPQ Software Implementation Turns Complex Quoting into a Controlled Sales Process | Case Study](https://images.openai.com/static-rsc-4/EsMkHhsDnTwQN2YdkGcUKhT5roSlUldz4mnHJKSPB5MTGXFYu7ON3h1UQzhVDX0Glg-QVggT7_eb8YahSXb5vTb1Ajjego8R7YpTaf4IL2O3SDmBxwMBJouNch5PdjabA-3K0iDBhzoZTxL9xUCZqqSIxIs7QXkZc0aZ-xeCtZs?purpose=inline)
+
+[industrysoftware.com](https://www.industrysoftware.com/blog/blog_v2/208/?utm_source=chatgpt.com)
+
+Fitur:
+
+- Quotation request list.
+- Customer company.
+- Requested products.
+- Quantity.
+- Proposed pricing.
+- Discount.
+- Validity period.
+- Sales representative.
+- Negotiation notes.
+- Approval.
+- Convert to order.
+
+### **9.7 Page builder interface**
+
+[No-Code Website Builder by Octet Design Studio on Dribbble](https://images.openai.com/static-rsc-4/D-kstjNHnQxeooXHsnwtHdzYw5hKgQ6ynZKbM8Ct4gPPRlVPufY-ZOeOZXldE8lIx-qHBd3inHcblwZsQLISIM_f078aBTc4asg35CVvRhxk8oRuw8wTrYihzG27YpezVfp1Gs5CWBmIakqKeeq0VBqvXV7tkVTCKycFb55yLWg?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/22548800-No-Code-Website-Builder?utm_source=chatgpt.com)
+
+Tiga area:
+
+- Left: component library.
+- Center: visual canvas.
+- Right: properties inspector.
+
+Toolbar:
+
+- Desktop.
+- Tablet.
+- Mobile.
+- Undo.
+- Redo.
+- Preview.
+- Save.
+- Publish.
+
+### **9.8 Marketplace & POS control center**
+
+[About Baseer | Unified Commerce Platform](https://images.openai.com/static-rsc-4/h41y6SpMsPbQBxm7HeHwPWwJDgK499_s1sKUgETg-9jN_QExbWInj2tODMN-XzaGKCPqDT9GhSrFJ4jXFO4vPG8oSPZuHYJwG3ZqjFGjhylWj-qIvz2LAvwNOgQTzeRp4Fa-O_wAbnKt7O03GzuKYc4rvUYDVjzhx5a_yRrEQ0I?purpose=inline)
+
+[baseer.ca](https://baseer.ca/about-us?utm_source=chatgpt.com)
+
+Admin dapat memantau:
+
+- Connected channels.
+- Product mapping.
+- SKU mapping.
+- Inventory sync.
+- Order sync.
+- Failed sync.
+- POS transactions.
+- Channel revenue.
+- Reconciliation.
+
+## **10. UI/UX Blueprint — Responsive Behavior**
+
+Seluruh halaman harus mempunyai versi desktop, tablet, dan mobile.
+
+| Component      | Desktop         | Tablet            | Mobile            |
+| -------------- | --------------- | ----------------- | ----------------- |
+| Navbar         | Full navigation | Compact           | Drawer            |
+| Mega menu      | Multi-column    | Simplified        | Accordion         |
+| Product grid   | 4 columns       | 2–3 columns       | 2 columns         |
+| Filter         | Sidebar         | Drawer            | Bottom sheet      |
+| Product detail | 2 columns       | 2 columns         | Stacked           |
+| Comparison     | Full table      | Horizontal scroll | Horizontal scroll |
+| Cart           | Two-column      | Stacked           | Stacked           |
+| Checkout       | Two-column      | Stacked           | Stacked           |
+| Admin sidebar  | Expanded        | Collapsible       | Drawer            |
+| Admin table    | Full table      | Horizontal scroll | Card/list         |
+
+**Mobile-specific UX:**
+
+- Sticky Add to Cart pada halaman produk.
+- Sticky checkout CTA.
+- Bottom navigation untuk akses penting.
+- Search overlay.
+- Touch-friendly controls.
+- Optimized product images.
+- Lazy loading.
+- Mobile-friendly filters.
+
+### **10.1 UI state specification**
+
+Setiap halaman wajib menyediakan:
+
+- Loading state.
+- Empty state.
+- Error state.
+- Success state.
+- Disabled state.
+- Validation state.
+- Permission denied state.
+- Network failure state.
+
+Contoh:
+
+- Cart kosong: tampilkan rekomendasi produk.
+- Pencarian tanpa hasil: tampilkan alternatif pencarian.
+- Produk habis: tampilkan notifikasi restock jika fitur diaktifkan.
+- Payment gagal: tampilkan opsi retry.
+- API pengiriman gagal: tampilkan pesan dan opsi perhitungan ulang.
+
+## **11. Database Architecture — Final Specification**
+
+Database menggunakan MySQL dengan Prisma ORM.
+
+### **11.1 Database domain**
+
+| Domain        | Tabel                                                             |
+| ------------- | ----------------------------------------------------------------- |
+| Identity      | users, roles, permissions, sessions                               |
+| Customer      | customers, customer_addresses, customer_groups                    |
+| Company       | companies, company_users, company_addresses                       |
+| Catalog       | products, product_variants, categories, brands                    |
+| Specification | attributes, attribute_options, product_attribute_values           |
+| Media         | media_assets, product_images                                      |
+| Pricing       | price_lists, product_prices, customer_prices                      |
+| Inventory     | warehouses, inventory_stocks, stock_movements, stock_reservations |
+| Cart          | carts, cart_items                                                 |
+| Order         | orders, order_items, order_status_histories                       |
+| Payment       | payment_methods, payments, payment_attempts, refunds              |
+| Shipping      | shipping_providers, shipping_methods, shipments                   |
+| Marketing     | coupons, promotions, promotion_rules                              |
+| Loyalty       | loyalty_accounts, loyalty_transactions, loyalty_rules             |
+| B2B           | quotations, quotation_items, purchase_orders                      |
+| CMS           | pages, page_sections, banners, navigation_items                   |
+| Review        | product_reviews, review_media                                     |
+| Integration   | integrations, integration_logs, external_product_mappings         |
+| Marketplace   | sales_channels, channel_orders, channel_sync_logs                 |
+| POS           | pos_terminals, pos_sessions, pos_transactions                     |
+| AI            | ai_conversations, ai_messages, ai_usage_logs                      |
+| System        | notifications, settings, audit_logs                               |
+
+### **11.2 ERD — Core commerce**
+
+\#chatgpt-mermaid-\_r_v7\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_v7\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_v7\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_v7\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_v7\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_v7\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_v7\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_v7\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_v7\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_v7\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_v7\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_v7\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_v7\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_v7\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_v7\_ p{margin:0;}#chatgpt-mermaid-\_r_v7\_ .entityBox{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_v7\_ .relationshipLabelBox{fill:rgb(48, 48, 48);opacity:0.7;background-color:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_v7\_ .relationshipLabelBox rect{opacity:0.5;}#chatgpt-mermaid-\_r_v7\_ .labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-\_r_v7\_ .edgeLabel{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_v7\_ .edgeLabel .label rect{fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_v7\_ .edgeLabel .label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_v7\_ .edgeLabel .label{fill:rgb(31, 78, 148);font-size:14px;}#chatgpt-mermaid-\_r_v7\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_v7\_ .edge-pattern-dashed{stroke-dasharray:8,8;}#chatgpt-mermaid-\_r_v7\_ .node rect,#chatgpt-mermaid-\_r_v7\_ .node circle,#chatgpt-mermaid-\_r_v7\_ .node ellipse,#chatgpt-mermaid-\_r_v7\_ .node polygon{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_v7\_ .relationshipLine{stroke:rgb(175, 175, 175);stroke-width:1px;fill:none;}#chatgpt-mermaid-\_r_v7\_ .marker{fill:none!important;stroke:rgb(175, 175, 175)!important;stroke-width:1;}#chatgpt-mermaid-\_r_v7\_ [data-look=neo].labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-\_r_v7\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_v7\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_v7\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_v7\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_v7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_v7\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_v7\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_v7\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_v7\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_v7\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_v7\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_v7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_v7\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_v7\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_v7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_v7\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_v7\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_v7\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}USERSCUSTOMERSCOMPANY_USERSCOMPANIESQUOTATIONSBRANDSPRODUCTSCATEGORIESPRODUCT_VARIANTSPRODUCT_IMAGESPRODUCT_ATTRIBUTE_VALUESINVENTORY_STOCKSWAREHOUSESCARTSCART_ITEMSORDERSORDER_ITEMSPAYMENTSSHIPMENTSQUOTATION_ITEMSLOYALTY_ACCOUNTSLOYALTY_TRANSACTIONShasjoinscontainsrequestsownsclassifiescontainsdisplaysdescribestracksstoresownscontainsplacesincludesreceivesshipsincludesconverts_toownsrecords
+
+### **11.3 Important database rules**
+
+1. Gunakan UUID atau identifier yang aman untuk public-facing resources.
+2. Gunakan decimal untuk nilai uang, bukan floating point.
+3. Simpan snapshot nama produk, SKU, dan harga di order items.
+4. Pisahkan order status dengan payment status.
+5. Simpan stok berdasarkan product variant.
+6. Gunakan database transaction untuk order creation.
+7. Gunakan idempotency key untuk payment webhook.
+8. Simpan audit trail untuk perubahan harga dan stok.
+9. Gunakan soft delete pada data yang membutuhkan histori.
+10. Hindari hard delete untuk transaksi finansial.
+
+### **11.4 Inventory consistency**
+
+Untuk menghindari overselling:
+
+`Available Stock = Physical Stock - Reserved Stock`
+
+Saat order dibuat, sistem melakukan stock reservation sesuai kebijakan pembayaran. Reservation memiliki masa berlaku dan dilepaskan saat order kedaluwarsa atau dibatalkan.
+
+POS dan marketplace harus menggunakan inventory service yang sama.
+
+## **12. API Architecture**
+
+Backend menggunakan REST API dengan versioning.
+
+Base URL:
+
+```
+/api/v1
+```
+
+### **12.1 API modules**
+
+| Module      | Endpoint examples               |
+| ----------- | ------------------------------- |
+| Auth        | `/auth/login`, `/auth/register` |
+| Products    | `/products`, `/products/:slug`  |
+| Categories  | `/categories`                   |
+| Brands      | `/brands`                       |
+| Search      | `/search`                       |
+| Compare     | `/compare`                      |
+| Cart        | `/cart`                         |
+| Checkout    | `/checkout`                     |
+| Orders      | `/orders`                       |
+| Payment     | `/payments`                     |
+| Shipping    | `/shipping/rates`               |
+| Customer    | `/customers/me`                 |
+| Wishlist    | `/wishlist`                     |
+| Loyalty     | `/loyalty`                      |
+| B2B         | `/business/quotations`          |
+| CMS         | `/pages`, `/banners`            |
+| AI          | `/ai/assistant`                 |
+| Admin       | `/admin/*`                      |
+| Marketplace | `/integrations/channels`        |
+| POS         | `/pos/*`                        |
+
+### **12.2 API architecture principles**
+
+- RESTful resource design.
+- Versioned API.
+- Request validation.
+- Consistent response format.
+- Pagination.
+- Filtering and sorting.
+- Authorization middleware.
+- Rate limiting.
+- API logging.
+- OpenAPI documentation.
+- Webhook signature validation.
+
+### **12.3 Integration adapters**
+
+Buat interface terpisah untuk:
+
+```
+PaymentProvider
+ShippingProvider
+WhatsAppProvider
+MarketplaceProvider
+AIProvider
+StorageProvider
+```
+
+Dengan demikian, pergantian vendor tidak membutuhkan perubahan pada core commerce domain.
+
+## **13. Security & Non-Functional Requirements**
+
+### **13.1 Security**
+
+| Area           | Requirements                 |
+| -------------- | ---------------------------- |
+| Authentication | Secure login and session     |
+| Authorization  | RBAC and resource policies   |
+| Password       | Strong hashing               |
+| API            | Rate limiting                |
+| Payment        | Verified webhook             |
+| Upload         | MIME and file validation     |
+| Database       | Parameterized queries        |
+| Admin          | MFA readiness                |
+| Audit          | Critical action logging      |
+| Privacy        | Personal data protection     |
+| AI             | Permission-aware data access |
+
+### **13.2 Performance**
+
+Target engineering awal:
+
+- Optimized LCP.
+- Responsive image delivery.
+- Server-side rendering untuk halaman SEO.
+- Caching untuk katalog.
+- Background processing untuk import.
+- Queue-based notifications.
+- Database indexing.
+- Query optimization.
+- CDN untuk media assets.
+
+Target Core Web Vitals:
+
+- LCP: maksimal 2,5 detik.
+- INP: maksimal 200 ms.
+- CLS: maksimal 0,1.
+
+Target tersebut diukur pada persentil ke-75 pengalaman pengguna nyata, bukan sekadar hasil satu kali pengujian lokal.
+
+### **13.3 Quality assurance**
+
+Jenis testing:
+
+- Unit tests.
+- Integration tests.
+- API tests.
+- Database tests.
+- Authorization tests.
+- Checkout E2E tests.
+- Payment webhook tests.
+- Inventory concurrency tests.
+- Marketplace synchronization tests.
+- Responsive UI tests.
+- Accessibility tests.
+
+## **14. Feature Prioritization & Development Scope**
+
+Karena fitur yang dipilih cukup banyak, seluruh sistem tidak sebaiknya diluncurkan sekaligus.
+
+Saya membaginya menjadi empat gelombang.
+
+**Wave 1 — Commerce Foundation**
+
+P0
+
+Fondasi transaksi dan katalog.
+
+- Authentication dan customer accounts.
+- Product catalog ASUS.
+- Categories dan specifications.
+- Product search dan filtering.
+- Product comparison.
+- Cart dan checkout.
+- Payment gateway dan manual transfer.
+- Shipping aggregator.
+- Order management.
+- Admin dashboard.
+- Inventory management.
+
+**Wave 2 — Business Commerce**
+
+P1
+
+Pengembangan kemampuan penjualan bisnis.
+
+- B2B company accounts.
+- Wholesale pricing.
+- Quotation management.
+- Purchase order.
+- Business dashboard.
+- Loyalty program.
+- WhatsApp integration.
+- CMS dan page builder.
+
+**Wave 3 — Omnichannel Commerce**
+
+P2
+
+Integrasi berbagai kanal penjualan.
+
+- Marketplace integrations.
+- POS system.
+- Channel product mapping.
+- Inventory synchronization.
+- Order synchronization.
+- Channel reporting.
+
+**Wave 4 — AI & Optimization**
+
+P3
+
+Otomatisasi dan intelligence.
+
+- AI shopping assistant.
+- AI product recommendations.
+- AI content generation.
+- AI catalog enrichment.
+- Sales intelligence.
+- Advanced analytics.
+- Conversion optimization.
+
+Wave merupakan prioritas pengembangan, bukan pembatasan arsitektur. Modul sejak Wave 1 harus disiapkan agar tidak perlu dibongkar ketika Wave berikutnya diterapkan.
+
+## **15. Acceptance Criteria — Definition of Done**
+
+Setiap modul harus memenuhi kriteria berikut.
+
+| Modul        | Kriteria keberhasilan                            |
+| ------------ | ------------------------------------------------ |
+| Catalog      | Admin dapat mengelola dan menerbitkan produk     |
+| Search       | Hasil sesuai keyword dan filter                  |
+| Comparison   | Spesifikasi produk dibandingkan dengan benar     |
+| Cart         | Quantity dan harga dihitung server-side          |
+| Checkout     | Order terbentuk dengan validasi                  |
+| Payment      | Gateway dan manual verification berjalan         |
+| Shipping     | Tarif dan tracking dapat diperoleh dari provider |
+| Inventory    | Stok konsisten antarkanal                        |
+| B2B          | Customer dapat meminta quotation                 |
+| Loyalty      | Poin tercatat dan dapat diredeem sesuai aturan   |
+| Page builder | Halaman dapat dibuat dan diterbitkan             |
+| WhatsApp     | Inquiry menghasilkan pesan dengan konteks        |
+| Marketplace  | Data produk dan order tersinkronisasi            |
+| POS          | Penjualan offline memperbarui stok               |
+| AI           | Jawaban berdasarkan sumber katalog terverifikasi |
+| Admin        | Permission membatasi setiap modul                |
+
+### **15.1 Critical end-to-end scenarios**
+
+Sebelum production launch, skenario berikut harus lulus:
+
+1. Customer membeli satu produk dengan QRIS.
+2. Customer melakukan transfer manual dan admin memverifikasi.
+3. Dua customer mencoba membeli stok terakhir secara bersamaan.
+4. Customer meminta refund.
+5. Customer membandingkan beberapa laptop.
+6. Perusahaan mengajukan quotation.
+7. Sales mengubah quotation dan customer menyetujuinya.
+8. Transaksi POS mengurangi stok yang sama dengan storefront.
+9. Marketplace menerima update stok.
+10. AI menjawab pertanyaan berdasarkan spesifikasi produk terverifikasi.
+
+## **16. Project Documentation Structure**
+
+Seluruh hasil Stage 02 sebaiknya disimpan sebagai dokumentasi permanen agar dapat dibaca AI Coding Agent di VS Code.
+
+Struktur direktori yang direkomendasikan:
+
+```
+pusat-komputer/
+│
+├── docs/
+│   ├── 00-project-overview.md
+│   ├── 01-master-context.md
+│   ├── 02-product-specification.md
+│   ├── 03-business-requirements.md
+│   │
+│   ├── architecture/
+│   │   ├── system-architecture.md
+│   │   ├── database-architecture.md
+│   │   ├── api-specification.md
+│   │   └── integration-architecture.md
+│   │
+│   ├── design/
+│   │   ├── design-system.md
+│   │   ├── storefront-blueprint.md
+│   │   ├── admin-blueprint.md
+│   │   └── responsive-guidelines.md
+│   │
+│   ├── modules/
+│   │   ├── catalog.md
+│   │   ├── commerce.md
+│   │   ├── payment.md
+│   │   ├── shipping.md
+│   │   ├── b2b.md
+│   │   ├── loyalty.md
+│   │   ├── cms.md
+│   │   ├── marketplace.md
+│   │   ├── pos.md
+│   │   └── ai-commerce.md
+│   │
+│   ├── integrations/
+│   ├── testing/
+│   └── deployment/
+│
+├── apps/
+│   ├── storefront/
+│   ├── admin/
+│   └── api/
+│
+├── packages/
+│   ├── ui/
+│   ├── types/
+│   ├── validation/
+│   └── config/
+│
+└── MASTER_SKILL.md
+```
+
+Struktur ini menggunakan pendekatan monorepo agar storefront, admin, dan API dapat dikelola dalam satu repository dengan pembagian tanggung jawab yang jelas.
+
+## **17. Keputusan yang Masih Menunggu Finalisasi**
+
+Ada beberapa detail vendor dan kebijakan operasional yang belum ditentukan. Jangan mengarang keputusan tersebut ketika mulai coding.
+
+| Area          | Keputusan lanjutan             |
+| ------------- | ------------------------------ |
+| Payment       | Provider gateway               |
+| Bank transfer | Rekening dan verifikasi        |
+| Shipping      | Aggregator provider            |
+| WhatsApp      | Cloud API atau provider resmi  |
+| Marketplace   | Kanal prioritas                |
+| POS           | Web POS atau perangkat khusus  |
+| AI            | Model dan provider             |
+| Loyalty       | Konversi dan masa berlaku poin |
+| B2B           | Kebijakan diskon dan tempo     |
+| Warehouse     | Jumlah lokasi stok             |
+| Domain        | Domain production              |
+
+Semua integrasi harus menggunakan interface yang dapat dikonfigurasi.
+
+## **18. Next Stage — Visual Reverse Engineering & High-Fidelity UI/UX**
+
+Stage 02 — Completed
+
+# **Stage 03**
+
+**Visual Reverse Engineering & High-Fidelity UI/UX Blueprint**
+
+[E-commerce website design welding equipment :: Behance](https://images.openai.com/static-rsc-4/DQCj8Bs4KNF21BEEg6gjkohbsoUql3mKv4SCWZjhavsUeddYtdVeAziDtWzVlfPuZq_LST-y4j_xto8HqVdK8V2k-ZqNY9VnrLzh9DKz0dyOvh-gEc8Sy_xTJBPFPRNufDE2ULTPA-qwgoElswrU72IfR_liClIbBInceVXfWF8?purpose=inline)
+
+[behance.net](https://www.behance.net/gallery/246834625/E-commerce-website-design-welding-equipment?utm_source=chatgpt.com)
+
+Stage berikutnya menerjemahkan spesifikasi produk menjadi desain visual yang siap diimplementasikan oleh AI Coding Agent.
+
+**Ruang lingkup Stage 03:**
+
+1. BigCommerce visual reverse engineering.
+2. Complete storefront UI/UX desktop.
+3. Complete storefront UI/UX mobile.
+4. Customer dashboard.
+5. B2B portal dan quotation.
+6. Admin dashboard.
+7. Product management interface.
+8. Page Builder interface.
+9. Marketplace integration dashboard.
+10. POS interface.
+11. AI Commerce interface.
+12. Complete design system.
+13. Component library.
+14. Interactive prototype specification.
+15. Design-to-code implementation guidelines.
+
+**Target hasil Stage 03:**
+
+- Seluruh halaman mempunyai rancangan UI.
+- Setiap halaman mempunyai struktur layout.
+- Seluruh komponen memiliki spesifikasi visual.
+- Responsive behavior desktop, tablet, dan mobile terdokumentasi.
+- Design tokens siap diterapkan di Tailwind CSS.
+- Component library siap dikembangkan menggunakan shadcn/ui.
+- AI Coding Agent dapat mengimplementasikan desain tanpa menebak-nebak tampilan.
+
+**Rekomendasi saya:** prioritaskan storefront, product detail, checkout, admin dashboard, dan B2B quotation sebagai desain pertama. Setelah itu selesaikan page builder, POS, dan integrasi omnichannel.
+
+Dengan demikian, Pusat Komputer mempunyai fondasi produk, bisnis, teknologi, dan UI/UX yang konsisten sebelum masuk ke tahap implementasi kode.
